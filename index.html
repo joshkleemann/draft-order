@@ -18,8 +18,10 @@ input{flex:1 1 170px;max-width:300px}button{cursor:pointer}
 button.go{background:var(--amber);border-color:var(--amber);color:#171000}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 p{margin:8px 0;max-width:75ch}.dim{color:var(--dim)}.warn{color:var(--warn)}
-section{margin-top:44px}
-.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--amber);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+section{margin-top:16px}
+#tabs{position:sticky;top:0;z-index:2;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;max-width:520px}
+#tabs button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#171000}
+.top{border-bottom:2px solid var(--amber);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:5px}
 .p{background:var(--panel);border-radius:5px;padding:7px 10px;min-height:76px}
 .p .no{color:var(--amber);font-size:20px}
@@ -35,6 +37,7 @@ li button{padding:0 14px}li.me b{color:var(--amber)}
 <body>
 <div class="wrap">
 <h1>2027 draft order</h1>
+<div id="tabs" role="group" aria-label="League"></div>
 <form id="f">
 <input id="user" aria-label="Sleeper username" placeholder="Sleeper username" autocomplete="off" autocapitalize="none" spellcheck="false">
 <button class="go">Load picks</button>
@@ -50,7 +53,7 @@ const LEAGUES=[
   {key:'mrf', title:'Mr. Football', match:/mr\.?\s*football/i, rule:'fixedOrder', type:'snake',
    keepers:{2027:3}, defaultKeepers:8,    // 2027 is the refresh year; keepers cost no picks
    // Set by historical record, pick 1 first. Matched on Sleeper team names (start of the name is enough).
-   order:['Prime Daboo','#FreeWorthy','Beast of Burden','Lords of the Underwor','Dr.Ooster','The Den of Dragons','Heisenberg','Pawn Shop',"Cheddar Bob's Biscuits",'Darth Jar Jar']},
+   order:['Prime Daboo','#FreeWorthy','Beast of Burden','Lords of the Underwor','Dr.Ooster','The Den of Dragons','Heisenberg',"Cheddar Bob's Biscuits",'Pawn Shop','Darth Jar Jar']},
   {key:'dyno', title:'Dynosaurs', match:/d[iy]n[oa]\s*saur/i, rule:'maxpf', type:'linear'}
 ];
 
@@ -58,6 +61,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const BASE=DRAFT_YEAR-1;
+let tab=LEAGUES.find(c=>c.key===store.get('do-tab'))?.key||LEAGUES[0].key;
 let me=null, old=[], next=[], boards={}, run=0;
 
 async function api(p){
@@ -71,6 +75,12 @@ function msg(t,c='dim'){$('msg').textContent=t;$('msg').className=c}
 const pts=(r,k)=>r.settings?.[k]==null?null:+r.settings[k]+(+r.settings[k+'_decimal']||0)/100;
 const fmt=n=>n==null?'unknown':n.toLocaleString([],{minimumFractionDigits:2,maximumFractionDigits:2});
 
+/* ---------- league toggle ---------- */
+function showTab(){
+  $('tabs').innerHTML=LEAGUES.map(c=>`<button type="button" data-tab="${c.key}" aria-pressed="${c.key===tab}">${esc(c.title)}</button>`).join('');
+  LEAGUES.forEach(c=>{const s=$('s-'+c.key);if(s)s.hidden=c.key!==tab});
+}
+
 /* ---------- loading ---------- */
 async function load(name){
   const id=++run; boards={}; $('out').innerHTML=''; msg('Loading your leagues…');
@@ -83,6 +93,7 @@ async function load(name){
     old=a||[]; next=b||[]; store.set('do-user',name);
     msg(`Loaded for ${me.display_name||name}.`);
     $('out').innerHTML=LEAGUES.map(c=>`<section id="s-${c.key}"><div class="top"><h2>${esc(c.title)}</h2></div><p class="dim">Loading…</p></section>`).join('');
+    showTab();
     LEAGUES.forEach(c=>loadLeague(c,id));
   }catch(e){if(id===run)msg(explain(e),'warn')}
 }
@@ -225,6 +236,8 @@ function draw(b){
 }
 
 /* ---------- controls ---------- */
+showTab();
+$('tabs').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.tab;if(!k)return;tab=k;store.set('do-tab',k);showTab();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});scrollTo(0,0)});
 $('f').onsubmit=e=>{e.preventDefault();const u=$('user').value.trim().replace(/^@/,'');u?load(u):msg('Enter a Sleeper username first.','warn')};
 $('out').addEventListener('change',e=>{
   const s=e.target.dataset;
