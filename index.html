@@ -2,49 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 draft order</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>2027 Draft Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0a1226;--panel:#121d38;--line:#26365c;--ink:#eef2fb;--dim:#a3b1d0;--amber:#ffb52e;--warn:#ffaea3}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
-h1,h2,h3,.no{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
-.wrap{max-width:1240px;margin:auto;padding:20px 16px 60px}
-h1{font-size:36px}h2{font-size:28px}h3{font-size:21px;margin:22px 0 8px}
-form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-input,select,button{font:600 16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;max-width:100%}
-input{flex:1 1 170px;max-width:300px}button{cursor:pointer}
-button.go{background:var(--amber);border-color:var(--amber);color:#171000}
+:root{color-scheme:dark;--bg:#050914;--card:#0d1424;--card2:#141d31;--line:#1f2a42;--ink:#f1f5fb;--dim:#9aa8c0;--go:#12c98b;--warn:#ffb4a6;--QB:#ff8fab;--RB:#3ddc97;--WR:#6cb8ff;--TE:#ffc14d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif;background:radial-gradient(900px 480px at 20% -120px,#0b3b34 0,transparent 70%) no-repeat,var(--bg);min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 14px}h1 b{color:var(--go)}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:22px 0 10px;line-height:1.2}h3{font-size:17px;margin:20px 0 8px}
+p{margin:8px 0;max-width:72ch}.dim{color:var(--dim);font-size:15px}.warn{color:var(--warn);font-size:15px}a{color:var(--go)}
+button,select,input{font:600 16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.4}.go{background:var(--go);border-color:var(--go);color:#03150e}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--go);flex:none}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
-p{margin:8px 0;max-width:75ch}.dim{color:var(--dim)}.warn{color:var(--warn)}
-section{margin-top:16px}
-#tabs{position:sticky;top:0;z-index:2;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;max-width:520px}
-#tabs button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#171000}
-.top{border-bottom:2px solid var(--amber);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:5px}
-.p{background:var(--panel);border-radius:5px;padding:7px 10px;min-height:76px}
-.p .no{color:var(--amber);font-size:20px}
-.p b{display:block;line-height:1.2;overflow-wrap:anywhere}.p small{display:block;color:var(--dim);font-size:13px;line-height:1.25;overflow-wrap:anywhere}
-.p.traded{background:#1f3a68}.p.traded small{color:#c9d7f5}
-.p.me{box-shadow:inset 0 0 0 2px var(--amber)}
-ol{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-li .no{font-size:22px;color:var(--amber)}li small{display:block;color:var(--dim);font-size:14px}
-li button{padding:0 14px}li.me b{color:var(--amber)}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px 0}
+.seg button{flex:1;background:none;border:0;border-radius:10px;padding:0 6px;color:var(--dim);font-size:15px}.seg button[aria-pressed=true]{background:var(--go);color:#03150e}
+form,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}form input{flex:1 1 160px}
+details{margin:8px 0}summary{cursor:pointer;color:var(--dim);font-size:15px;padding:8px 0}
+label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.card.hot{border-color:var(--go)}.big{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+ol,ul{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:2px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:6px}
+.it .n{color:var(--dim);font-weight:700}.it b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.it small{display:block;color:var(--dim);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.it .r{text-align:right;font-weight:700;line-height:1.2;max-width:118px}.it .r small{font-weight:500}.it.me{border-color:var(--go)}
+.pos{font-size:13px;font-weight:700;border:1px solid;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.QB{color:var(--QB)}.RB{color:var(--RB)}.WR{color:var(--WR)}.TE{color:var(--TE)}
+.tier{display:flex;align-items:center;gap:10px;color:var(--go);font-weight:700;font-size:14px;margin:16px 0 8px}.tier::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px}.p .n{color:var(--go);font-weight:700}.p b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.p small{display:block;color:var(--dim);font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.p.tr{background:#0c2a2c}.p.me{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font-size:14px;font-weight:600;padding:4px 11px;text-align:left;line-height:1.25}.chips button[aria-pressed=true]{background:#0c3a2e;border-color:var(--go)}.chips span{color:var(--dim);font-weight:500}
+.two{display:grid;gap:0 14px}.up{color:var(--go)}.down{color:var(--warn)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#080e1b;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:150px;background:none;border:0;color:var(--dim);font-size:13px;padding:4px 2px;min-height:50px}nav button svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-pressed=true]{color:var(--go)}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}.list2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.list2 .tier{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>2027 draft order</h1>
-<div id="tabs" role="group" aria-label="League"></div>
-<form id="f">
-<input id="user" aria-label="Sleeper username" placeholder="Sleeper username" autocomplete="off" autocapitalize="none" spellcheck="false">
-<button class="go">Load picks</button>
-</form>
-<p id="msg" role="status" class="dim">Enter your Sleeper username. It's public data, so there's no password.</p>
+<h1><b>2027</b> Draft Room</h1>
+<div id="tabs" class="seg" role="group" aria-label="League"></div>
+<details id="acct" open><summary id="msg" role="status">Enter your Sleeper username. It's public data, so there's no password.</summary>
+<form id="f"><input id="user" aria-label="Sleeper username" placeholder="Sleeper username" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="go">Load leagues</button></form></details>
 <main id="out"></main>
 </div>
+<nav id="nav" aria-label="Tools" hidden></nav>
 <script>
 {
 /* ---------- league rules: edit these when the rules change ---------- */
@@ -57,11 +64,15 @@ const LEAGUES=[
   {key:'dyno', title:'Dynosaurs', match:/d[iy]n[oa]\s*saur/i, rule:'maxpf', type:'linear'}
 ];
 
+// 2027 projected ADP: public weekly file from github.com/jayvmehta05-ops/RedraftSim (12-team PPR redraft model)
+const ADP_URL='https://raw.githubusercontent.com/jayvmehta05-ops/RedraftSim/main/web/data/board.json';
+
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const BASE=DRAFT_YEAR-1;
 let tab=LEAGUES.find(c=>c.key===store.get('do-tab'))?.key||LEAGUES[0].key;
+let view=['picks','board','mock','keepers','trade'].find(v=>v===store.get('do-view'))||'picks', adp=null, adpErr='', adpBusy=false;
 let me=null, old=[], next=[], boards={}, run=0;
 
 async function api(p){
@@ -75,12 +86,6 @@ function msg(t,c='dim'){$('msg').textContent=t;$('msg').className=c}
 const pts=(r,k)=>r.settings?.[k]==null?null:+r.settings[k]+(+r.settings[k+'_decimal']||0)/100;
 const fmt=n=>n==null?'unknown':n.toLocaleString([],{minimumFractionDigits:2,maximumFractionDigits:2});
 
-/* ---------- league toggle ---------- */
-function showTab(){
-  $('tabs').innerHTML=LEAGUES.map(c=>`<button type="button" data-tab="${c.key}" aria-pressed="${c.key===tab}">${esc(c.title)}</button>`).join('');
-  LEAGUES.forEach(c=>{const s=$('s-'+c.key);if(s)s.hidden=c.key!==tab});
-}
-
 /* ---------- loading ---------- */
 async function load(name){
   const id=++run; boards={}; $('out').innerHTML=''; msg('Loading your leagues…');
@@ -91,8 +96,8 @@ async function load(name){
     const [a,b]=await Promise.all([api(`/user/${me.user_id}/leagues/nfl/${BASE}`),api(`/user/${me.user_id}/leagues/nfl/${DRAFT_YEAR}`)]);
     if(id!==run)return;
     old=a||[]; next=b||[]; store.set('do-user',name);
-    msg(`Loaded for ${me.display_name||name}.`);
-    $('out').innerHTML=LEAGUES.map(c=>`<section id="s-${c.key}"><div class="top"><h2>${esc(c.title)}</h2></div><p class="dim">Loading…</p></section>`).join('');
+    msg(`Sleeper: ${me.display_name||name}. Tap to change or reload.`); $('acct').open=false; $('nav').hidden=false;
+    $('out').innerHTML=LEAGUES.map(c=>`<section id="s-${c.key}"><p class="dim">Loading…</p></section>`).join('');
     showTab();
     LEAGUES.forEach(c=>loadLeague(c,id));
   }catch(e){if(id===run)msg(explain(e),'warn')}
@@ -102,7 +107,7 @@ async function loadLeague(cfg,id=run){
   const el=$('s-'+cfg.key), pickId=store.get('do-league-'+cfg.key);
   const cur=old.find(l=>l.league_id===pickId)||old.find(l=>cfg.match.test(l.name));
   if(!cur){
-    el.innerHTML=`<div class="top"><h2>${esc(cfg.title)}</h2></div><p class="warn">No ${BASE} league with this name. Choose it here:</p><select data-choose="${cfg.key}" aria-label="Choose league"><option value="">Choose a league</option>${old.map(l=>`<option value="${esc(l.league_id)}">${esc(l.name)}</option>`).join('')}</select>`;
+    el.innerHTML=`<p class="warn">No ${BASE} league with this name. Choose it here:</p><select data-choose="${cfg.key}" aria-label="Choose league"><option value="">Choose a league</option>${old.map(l=>`<option value="${esc(l.league_id)}">${esc(l.name)}</option>`).join('')}</select>`;
     return;
   }
   try{
@@ -126,7 +131,7 @@ async function loadLeague(cfg,id=run){
     boards[cfg.key]=b; draw(b);
   }catch(e){
     if(id!==run)return;
-    el.innerHTML=`<div class="top"><h2>${esc(cfg.title)}</h2></div><p class="warn">${esc(explain(e))}</p><button data-retry="${cfg.key}">Try again</button>`;
+    el.innerHTML=`<p class="warn">${esc(explain(e))}</p><button data-retry="${cfg.key}">Try again</button>`;
   }
 }
 
@@ -204,7 +209,6 @@ function setType(b){
   b.notes.push(`${b.rounds} rounds, ${b.type==='snake'?'snake order':'same order every round'}.`);
 }
 
-/* ---------- picks ---------- */
 const forward=(b,r)=>b.type!=='snake'||r%2===1;
 function picks(b){
   const all=[], n=b.order.length;
@@ -219,43 +223,286 @@ function name(b,id){const u=b.users.find(u=>u.user_id===roster(b,id)?.owner_id);
 const mine=(b,id)=>{const r=roster(b,id);return !!r&&(r.owner_id===me.user_id||(r.co_owners||[]).includes(me.user_id))};
 const no=(r,k)=>r+'.'+String(k).padStart(2,'0');
 
-function draw(b){
-  const all=picks(b), k=b.cfg.key, f=b.filter, show=all.filter(p=>!f||String(p.owner)===f);
-  const teams=[...b.order].sort((x,y)=>mine(b,y.id)-mine(b,x.id)||name(b,x.id).localeCompare(name(b,y.id)));
-  const count=id=>all.filter(p=>+p.owner===+id).length;
-  let h=`<div class="top"><h2>${esc(b.cur.name)}</h2><select data-filter="${k}" aria-label="Show picks for"><option value="">All teams</option>${teams.map(t=>`<option value="${t.id}"${String(t.id)===f?' selected':''}>${esc(name(b,t.id))} (${count(t.id)})</option>`).join('')}</select></div>`;
-  h+=b.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')+b.notes.map(w=>`<p class="dim">${esc(w)}</p>`).join('');
-  h+=`<h3>First-round order before trades</h3><ol>${b.order.map((o,i)=>`<li class="${mine(b,o.id)?'me':''}"><span class="no">${i+1}</span><span><b>${esc(name(b,o.id))}</b>${o.why?`<small>${esc(o.why)}</small>`:''}</span>${b.editing?`<span><button data-move="${k},${i},-1" aria-label="Move ${esc(name(b,o.id))} up"${i?'':' disabled'}>↑</button> <button data-move="${k},${i},1" aria-label="Move ${esc(name(b,o.id))} down"${i<b.order.length-1?'':' disabled'}>↓</button></span>`:''}</li>`).join('')}</ol>`;
-  if(b.editable)h+=`<p><button data-edit="${k}">${b.editing?'Done':'Edit order'}</button> ${b.edited?`<button data-reset="${k}">Reset to fixed order</button>`:''}</p>`;
+/* ---------- projections and league-specific values ---------- */
+const POS=['QB','RB','WR','TE'];
+const FLEX={WRRB_FLEX:['RB','WR'],REC_FLEX:['WR','TE'],FLEX:['RB','WR','TE'],SUPER_FLEX:POS}; // narrowest first
+const BASE_SCORING={pass_yd:.04,pass_td:4,pass_int:-2,pass_2pt:2,rush_yd:.1,rush_td:6,rush_2pt:2,rec:1,rec_yd:.1,rec_td:6,rec_2pt:2,fum_lost:-2};
+const BASE_SLOTS=['QB','RB','RB','WR','WR','TE','FLEX'];
+async function loadAdp(){
+  if(adp||adpBusy)return; adpBusy=true; adpErr='';
+  try{
+    const r=await fetch(ADP_URL); if(!r.ok)throw Error('The projections source returned an error ('+r.status+').');
+    const d=await r.json(), list=(d.players||[]).filter(p=>Number.isFinite(p.adp)&&p.proj&&POS.includes(p.pos)).map(p=>({...p,id:String(p.id)}));
+    if(!list.length)throw Error('The projections source has no players right now.');
+    adp={list,season:+d.meta?.targetSeason,at:d.meta?.generatedAt};
+  }catch(e){adpErr=e instanceof TypeError?"Couldn't reach the projections source. Check your connection and try again.":e.message}
+  adpBusy=false; redraw();
+}
+function ppg(p,s){
+  const x=p.proj,n=k=>+s[k]||0,v=k=>+x[k]||0;
+  return v('pass_yds')*n('pass_yd')+v('pass_td')*n('pass_td')+v('pass_int')*n('pass_int')+v('pass_2pt')*n('pass_2pt')+v('pass_cmp')*n('pass_cmp')+v('pass_att')*n('pass_att')
+    +v('rush_yds')*n('rush_yd')+v('rush_td')*n('rush_td')+v('rush_2pt')*n('rush_2pt')+v('rush_att')*n('rush_att')
+    +v('rec')*(n('rec')+n('bonus_rec_'+p.pos.toLowerCase()))+v('rec_yds')*n('rec_yd')+v('rec_td')*n('rec_td')+v('rec_2pt')*n('rec_2pt')+v('fum_lost')*n('fum_lost');
+}
+function rate(list,scoring,slots,teams){ // points over a replacement-level player at the same position
+  const rows=list.map(p=>({id:p.id,pos:p.pos,pts:ppg(p,scoring)*(+p.projGames||0)}));
+  const by={},used={}; POS.forEach(x=>{by[x]=rows.filter(r=>r.pos===x).sort((a,b)=>b.pts-a.pts);used[x]=slots.filter(s=>s===x).length*teams});
+  for(const [f,el] of Object.entries(FLEX))for(let i=slots.filter(s=>s===f).length*teams;i--;)used[el.reduce((a,x)=>(by[x][used[x]]?.pts??-1)>(by[a][used[a]]?.pts??-1)?x:a)]++;
+  const rep={}; POS.forEach(x=>{const z=by[x].slice(used[x],used[x]+3);rep[x]=z.length?z.reduce((a,r)=>a+r.pts,0)/z.length:0});
+  rows.forEach(r=>r.vorp=r.pts-rep[r.pos]); rows.sort((a,b)=>b.vorp-a.vorp).forEach((r,i)=>r.rank=i+1);
+  return Object.fromEntries(rows.map(r=>[r.id,r]));
+}
+function model(b){
+  if(b.m||!adp)return b.m;
+  const slots=b.cur.roster_positions?.length?b.cur.roster_positions:BASE_SLOTS, sc=b.cur.scoring_settings&&Object.keys(b.cur.scoring_settings).length?b.cur.scoring_settings:BASE_SCORING;
+  const L=rate(adp.list,sc,slots,b.rosters.length), B=rate(adp.list,BASE_SCORING,BASE_SLOTS,12);
+  const list=adp.list.map(p=>({id:p.id,name:p.name,pos:p.pos,team:p.team,rookie:p.rookie,srcAdp:p.adp,pts:L[p.id].pts,vorp:L[p.id].vorp,rank:L[p.id].rank,
+    raw:p.adp+.8*(L[p.id].rank-B[p.id].rank)})); // shift ADP by how much this league's rules move the player
+  list.sort((x,y)=>x.raw-y.raw).forEach((p,i)=>p.lad=i+1);
+  const c={}; let top=null,t=0; const step=Math.max(10,Math.max(...list.map(p=>p.vorp))*.1);
+  [...list].sort((x,y)=>x.rank-y.rank).forEach(p=>{p.pr=p.pos+(c[p.pos]=(c[p.pos]||0)+1);if(p.vorp<=0){p.tier=0;return}if(top===null||top-p.vorp>step){top=p.vorp;t++}p.tier=t});
+  const own={}; b.rosters.forEach(r=>(r.players||[]).forEach(x=>own[x]=r.roster_id));
+  b.m={list,by:Object.fromEntries(list.map(p=>[p.id,p])),own,slots,sf:slots.includes('SUPER_FLEX')||slots.filter(s=>s==='QB').length>1,rec:+sc.rec||0};
+  loadFc(b); return b.m;
+}
+async function loadFc(b){ // FantasyCalc: long-term dynasty values from real trades
+  const u=`https://api.fantasycalc.com/values/current?isDynasty=true&numQbs=${b.m.sf?2:1}&numTeams=${b.rosters.length}&ppr=${b.m.rec>=1?1:b.m.rec>=.5?.5:0}`;
+  const get=async x=>{const r=await fetch(x);if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d))throw Error();return d};
+  try{
+    const d=await get(u).catch(()=>get('https://api.allorigins.win/raw?url='+encodeURIComponent(u)));
+    b.fc={}; d.forEach(x=>{const v=+x.value;if(x.player?.sleeperId&&v>=0)b.fc[x.player.sleeperId]=v;if(x.player?.position==='PICK'&&v>=0)b.fc[x.player.name]=v});
+  }catch{b.fcErr=true}
+  if(b.cfg.key===tab)redraw();
+}
+const keepN=b=>b.cfg.keepers?b.cfg.keepers[DRAFT_YEAR]??b.cfg.defaultKeepers:0;
+const rosterPlayers=(b,rid)=>(roster(b,rid)?.players||[]).map(x=>b.m.by[x]).filter(Boolean);
+function keepersOf(b,rid){
+  const s=(b.keep??=store.get('do-keep-'+b.cur.league_id)||{})[rid], own=rosterPlayers(b,rid).map(p=>p.id);
+  if(s)return s.filter(x=>own.includes(x));
+  const set=(roster(b,rid).keepers||[]).map(String).filter(x=>b.m.by[x]);
+  return set.length?set:rosterPlayers(b,rid).sort((x,y)=>x.lad-y.lad).slice(0,keepN(b)).map(p=>p.id);
+}
+function pool(b){ // who can be drafted, in projected ADP order
+  if(b.cfg.keepers){const k=new Set(b.rosters.flatMap(r=>keepersOf(b,r.roster_id)));return b.m.list.filter(p=>!k.has(p.id))}
+  return [...b.m.list.filter(p=>p.rookie),...b.m.list.filter(p=>!p.rookie&&b.m.own[p.id]==null)];
+}
+function lineup(b,ids){ // best projected starters
+  const left=ids.map(x=>b.m.by[x]).filter(Boolean).sort((x,y)=>y.pts-x.pts); let sum=0;
+  const take=el=>{const i=left.findIndex(p=>el.includes(p.pos));if(i>=0)sum+=left.splice(i,1)[0].pts};
+  b.m.slots.forEach(s=>POS.includes(s)&&take([s])); Object.entries(FLEX).forEach(([f,el])=>b.m.slots.forEach(s=>s===f&&take(el)));
+  return sum;
+}
+const pill=p=>`<span class="pos ${p.pos}">${esc(p.pr)}</span>`;
+const n0=x=>Math.round(x).toLocaleString();
+const sub=(b,p)=>`${p.rookie?DRAFT_YEAR+' rookie':esc(p.team||'Free agent')}, ${n0(p.pts)} pts`;
+const seg=(act,opts,cur,lab)=>`<div class="seg" role="group" aria-label="${lab}">${opts.map(([v,t])=>`<button data-a="${act}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
+const posSeg=(act,cur)=>seg(act,[['','All'],...POS.map(x=>[x,x])],cur||'','Position');
+const teamOpts=(b,cur,extra='')=>extra+[...b.order].sort((x,y)=>mine(b,y.id)-mine(b,x.id)||name(b,x.id).localeCompare(name(b,y.id))).map(t=>`<option value="${t.id}"${String(t.id)===String(cur)?' selected':''}>${esc(name(b,t.id))}</option>`).join('');
+const myId=b=>b.rosters.find(r=>mine(b,r.roster_id))?.roster_id??b.order[0].id;
+
+/* ---------- picks ---------- */
+function vPicks(b){
+  const all=picks(b), f=b.filter, show=all.filter(p=>!f||String(p.owner)===f), my=all.filter(p=>mine(b,p.owner));
+  let h=b.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('');
+  if(my.length)h+=`<div class="card hot"><div class="dim">Your ${DRAFT_YEAR} picks</div><div class="big" style="font-size:19px">${my.map(p=>no(p.r,p.k)).join(', ')}</div></div>`;
+  h+=`<details><summary>How this order is set</summary>${b.notes.map(w=>`<p class="dim">${esc(w)}</p>`).join('')}</details>`;
+  h+=`<h2>First-round order before trades</h2><ol class="list2">${b.order.map((o,i)=>`<li class="it${mine(b,o.id)?' me':''}"><span class="n">${i+1}</span><span><b>${esc(name(b,o.id))}</b>${o.why?`<small>${esc(o.why)}</small>`:''}</span>${b.editing?`<button data-a="move" data-v="${i},-1" aria-label="Move ${esc(name(b,o.id))} up"${i?'':' disabled'}>↑</button><button data-a="move" data-v="${i},1" aria-label="Move ${esc(name(b,o.id))} down"${i<b.order.length-1?'':' disabled'}>↓</button>`:''}</li>`).join('')}</ol>`;
+  if(b.editable)h+=`<div class="row"><button data-a="edit">${b.editing?'Done':'Edit order'}</button>${b.edited?'<button data-a="resetOrder">Reset to fixed order</button>':''}</div>`;
+  h+=`<div class="row"><h2 style="margin:8px 0;flex:1">All picks</h2><select data-c="filter" aria-label="Show picks for">${teamOpts(b,f,'<option value="">All teams</option>')}</select></div>`;
   for(let r=1;r<=b.rounds;r++){
     const row=show.filter(p=>p.r===r); if(!row.length)continue;
-    h+=`<h3>Round ${r}</h3><div class="picks">${row.map(p=>{const tr=+p.owner!==+p.from;return `<div class="p${tr?' traded':''}${mine(b,p.owner)?' me':''}"><span class="no">${no(p.r,p.k)}</span><b>${esc(name(b,p.owner))}</b>${tr?`<small>from ${esc(name(b,p.from))}</small>`:''}${p.open?'<small>Not final</small>':''}</div>`}).join('')}</div>`;
+    h+=`<h3>Round ${r}</h3><div class="grid">${row.map(p=>{const tr=+p.owner!==+p.from;return `<div class="p${tr?' tr':''}${mine(b,p.owner)?' me':''}"><span class="n">${no(p.r,p.k)}</span><b>${esc(name(b,p.owner))}</b>${tr?`<small>from ${esc(name(b,p.from))}</small>`:''}${p.open?'<small>Not final</small>':''}</div>`}).join('')}</div>`;
   }
-  if(!show.length)h+='<p class="dim">This team has no picks.</p>';
-  $('s-'+k).innerHTML=h;
+  return h+(show.length?'':'<p class="dim">This team has no picks.</p>');
 }
 
-/* ---------- controls ---------- */
-showTab();
-$('tabs').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.tab;if(!k)return;tab=k;store.set('do-tab',k);showTab();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});scrollTo(0,0)});
+/* ---------- big board ---------- */
+function vBoard(b){
+  b.sort??='value'; b.avail??=false;
+  return seg('sort',[['value','2027 value'],['adp','ADP'],['dyn','Dynasty']],b.sort,'Rank by')+posSeg('bpos',b.bpos)
+    +`<div class="row"><input id="q" data-i="q" value="${esc(b.q||'')}" placeholder="Search players" aria-label="Search players" style="flex:1 1 180px"><label><input type="checkbox" data-c="avail"${b.avail?' checked':''}>${b.cfg.keepers?'Hide keepers':'Rookies and free agents only'}</label></div>`
+    +`<p class="dim">${b.sort==='value'?`Ranked by projected ${DRAFT_YEAR} points over a replacement starter, using this league's scoring and lineup. The number on the right is that edge.`:b.sort==='adp'?'Projected ADP, adjusted for this league\'s size, scoring and lineup. The pick shown is where he\'d go if the draft followed ADP exactly.':'Long-term trade value from FantasyCalc. It has no 2027 rookies yet.'}</p><div id="rows">${boardRows(b)}</div>${source()}`;
+}
+function boardRows(b){
+  if(b.sort==='dyn'&&!b.fc)return `<p class="${b.fcErr?'warn':'dim'}">${b.fcErr?"Couldn't load FantasyCalc dynasty values. Reload the page to try again.":'Loading dynasty values…'}</p>`;
+  const pl=pool(b), where=new Map(pl.map((p,i)=>[p.id,i])), pk=picks(b), q=(b.q||'').toLowerCase();
+  let l=(b.avail?pl:b.m.list).filter(p=>(!b.bpos||p.pos===b.bpos)&&(!q||p.name.toLowerCase().includes(q)));
+  if(b.sort==='dyn')l=l.filter(p=>b.fc[p.id]);
+  l=[...l].sort(b.sort==='value'?(x,y)=>x.rank-y.rank:b.sort==='adp'?(x,y)=>x.lad-y.lad:(x,y)=>b.fc[y.id]-b.fc[x.id]);
+  let t=-1,h=''; const max=b.max||100;
+  l.slice(0,max).forEach((p,i)=>{
+    if(b.sort==='value'&&p.tier!==t){t=p.tier;h+=`<div class="tier">${t?'Tier '+t:'Below replacement level'}</div>`}
+    const k=where.has(p.id)?pk[where.get(p.id)]:null, o=b.m.own[p.id];
+    const right=b.sort==='value'?`${p.vorp>0?'+':''}${n0(p.vorp)}<small>ADP ${p.lad}</small>`:b.sort==='dyn'?`${n0(b.fc[p.id])}<small>ADP ${p.lad}</small>`:k?`${no(k.r,k.k)}<small>${esc(name(b,k.owner))}</small>`:`<small>${where.has(p.id)?'Undrafted':b.cfg.keepers?'Kept':'Rostered'}</small>`;
+    h+=`<div class="it${b.sort==='adp'&&k&&mine(b,k.owner)?' me':''}"><span class="n">${b.sort==='value'?p.rank:b.sort==='adp'?p.lad:i+1}</span><span><b>${esc(p.name)}</b><small>${sub(b,p)}</small>${o!=null?`<small>${esc(name(b,o))}</small>`:''}</span>${pill(p)}<span class="r">${right}</span></div>`;
+  });
+  return `<div class="list2">${h||'<p class="dim">No players match.</p>'}</div>`+(l.length>max?'<button data-a="more">Show 100 more</button>':'');
+}
+const source=()=>{const d=new Date(adp.at);return `<p class="dim">Projections: <a href="https://github.com/jayvmehta05-ops/RedraftSim">Future Fantasy</a>${isNaN(d)?'':', updated '+esc(d.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'}))}. It's one hobby model's forecast, not real ${DRAFT_YEAR} draft results. Kickers and defenses aren't included.</p>`};
+
+/* ---------- keepers ---------- */
+function vKeepers(b){
+  const n=keepN(b);
+  return `<p class="dim">Each team starts with its ${n} best players by ADP as a guess. Tap to change them. The Board and Mock use these choices, saved on this device.</p>${b.keepMsg?`<p class="warn" role="alert">${esc(b.keepMsg)}</p>`:''}<div class="two">${[...b.order].sort((x,y)=>mine(b,y.id)-mine(b,x.id)).map(({id})=>{
+    const k=keepersOf(b,id), ps=rosterPlayers(b,id).sort((x,y)=>x.lad-y.lad);
+    return `<div class="card${mine(b,id)?' hot':''}"><b>${esc(name(b,id))}</b> <span class="dim">${k.length} of ${n}</span><div class="chips" style="margin-top:8px">${ps.slice(0,12).map(p=>`<button data-a="keep" data-v="${id},${esc(p.id)}" aria-pressed="${k.includes(p.id)}"><b class="${p.pos}">${p.pos}</b> ${esc(p.name)} <span>${p.lad}</span></button>`).join('')||'<span>Sleeper lists no players on this roster.</span>'}</div></div>`}).join('')}</div>
+  <button data-a="keepReset">Reset to suggested keepers</button><h2>Best players left</h2>${pool(b).slice(0,10).map((p,i)=>`<div class="it"><span class="n">${i+1}</span><span><b>${esc(p.name)}</b><small>${sub(b,p)}</small></span>${pill(p)}<span class="r"><small>ADP ${p.lad}</small></span></div>`).join('')}${source()}`;
+}
+
+/* ---------- mock draft ---------- */
+const mockRounds=b=>Math.max(1,b.rounds-(b.cfg.keepers?b.m.slots.filter(s=>s==='K'||s==='DEF').length:0));
+const sig=b=>JSON.stringify([b.order.map(o=>o.id),b.trades.map(t=>[t.round,t.roster_id,t.owner_id]),mockRounds(b),b.cfg.keepers?b.rosters.map(r=>[...keepersOf(b,r.roster_id)].sort()):0,adp.at]);
+function mockState(b){ // rebuild the draft from the list of picks made
+  const M=b.mock, seq=picks(b).filter(p=>p.r<=mockRounds(b)), avail=pool(b), have={};
+  b.rosters.forEach(r=>have[r.roster_id]=b.cfg.keepers?keepersOf(b,r.roster_id):[]);
+  M.made.forEach((id,i)=>{const j=avail.findIndex(p=>p.id===id);if(j>=0)avail.splice(j,1);have[seq[i].owner]=[...(have[seq[i].owner]||[]),id]});
+  return {seq,avail,have,i:M.made.length};
+}
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+function botPick(b,S){
+  const q=S.seq[S.i], c={QB:0,RB:0,WR:0,TE:0}, need={}; let cand=S.avail.slice(0,14);
+  if(b.cfg.keepers){
+    (S.have[q.owner]||[]).forEach(id=>c[b.m.by[id].pos]++);
+    const slot=x=>b.m.slots.filter(s=>s===x).length, sf=slot('SUPER_FLEX');
+    const short=POS.filter(x=>c[x]<slot(x)), miss=short.reduce((a,x)=>a+slot(x)-c[x],0);
+    let left=0; for(let j=S.i;j<S.seq.length;j++)if(+S.seq[j].owner===+q.owner)left++;
+    if(left<=miss){const f=short.map(x=>S.avail.find(p=>p.pos===x)).filter(Boolean);if(f.length)cand=f}
+    POS.forEach(x=>{const extra=c[x]-slot(x)-(x==='QB'?sf:0);need[x]=c[x]<slot(x)?2.5:x==='QB'||x==='TE'?-(extra+1)*(q.r>9?5:11):extra>4?-6:0});
+  }
+  const sd=1.2+S.i*.02; let best=null,bs=-1e9;
+  cand.forEach((p,i)=>{const s=-i+(need[p.pos]||0)+gauss()*sd;if(s>bs){bs=s;best=p}});
+  return best;
+}
+function apply(S,p){S.avail.splice(S.avail.indexOf(p),1);const o=S.seq[S.i].owner;S.have[o]=[...(S.have[o]||[]),p.id];S.i++}
+function runBots(b,all){
+  const S=mockState(b);
+  while(S.i<S.seq.length&&S.avail.length&&(all||+S.seq[S.i].owner!==+b.mock.me)){const p=botPick(b,S);b.mock.made.push(p.id);apply(S,p)}
+  b.odds=null; store.set('do-mock-'+b.cur.league_id,{...b.mock,sig:sig(b)});
+}
+function odds(b,S){ // chance each player is still there at your next pick
+  let nx=S.i+1; while(nx<S.seq.length&&+S.seq[nx].owner!==+b.mock.me)nx++;
+  if(nx>=S.seq.length)return null;
+  const N=100,c={};
+  for(let k=0;k<N;k++){
+    const T={seq:S.seq,avail:[...S.avail],have:{...S.have},i:S.i+1};
+    while(T.i<nx&&T.avail.length)apply(T,botPick(b,T));
+    T.avail.slice(0,150).forEach(p=>c[p.id]=(c[p.id]||0)+1);
+  }
+  return {c,N,at:S.seq[nx]};
+}
+function vMock(b){
+  if(!b.mock){const s=store.get('do-mock-'+b.cur.league_id);if(s?.sig===sig(b)&&Array.isArray(s.made))b.mock={me:s.me,made:s.made}}
+  else if(b.mock.sig&&b.mock.sig!==sig(b)){b.mock=null;b.mockMsg='Your last mock was cleared because the keepers, order or trades changed.'}
+  const cut=b.rounds-mockRounds(b);
+  if(!b.mock)return `${b.mockMsg?`<p class="warn">${esc(b.mockMsg)}</p>`:''}<div class="card hot"><div class="big">Mock the ${DRAFT_YEAR} draft</div><p class="dim">You pick for one team and the site drafts for everyone else, using your real order, traded picks${b.cfg.keepers?' and keepers':''}. ${b.type==='snake'?'It snakes every round.':'The order repeats every round.'}</p><label>Draft as <select id="as" aria-label="Draft as">${teamOpts(b,myId(b))}</select></label><button class="go" data-a="mockStart">Start mock draft</button></div>${b.cfg.keepers?(cut?`<p class="dim">The last ${cut} rounds are left out for kickers and defenses, which have no projections.</p>`:''):'<p class="dim">Rookies come first, then unrostered veterans, because the source has only a handful of 2027 rookies so far.</p>'}${source()}`;
+  b.mock.sig=sig(b);
+  const S=mockState(b), done=S.i>=S.seq.length||!S.avail.length, by=id=>b.m.by[id];
+  const ctl=`<div class="row"><button data-a="mockUndo"${S.seq.slice(0,S.i).some(p=>+p.owner===+b.mock.me)?'':' disabled'}>Undo my pick</button>${done?'':'<button data-a="mockAuto">Finish for me</button>'}<button data-a="mockReset">Start over</button></div>`;
+  const cell=(q,i)=>{const p=by(b.mock.made[i]);return `<div class="p${+q.owner===+b.mock.me?' me':''}"><span class="n">${no(q.r,q.k)}</span> <span class="${p.pos}" style="font-weight:700;font-size:13px">${p.pos}</span><b>${esc(p.name)}</b><small>${esc(name(b,q.owner))}</small></div>`};
+  const mineL=S.seq.slice(0,S.i).map((q,i)=>[q,i]).filter(([q])=>+q.owner===+b.mock.me);
+  const kept=b.cfg.keepers?keepersOf(b,b.mock.me).map(by):[];
+  const team=`<h2>${esc(name(b,b.mock.me))}</h2>${kept.length?`<p class="dim">Keepers: ${kept.map(p=>esc(p.name)).join(', ')}</p>`:''}<div class="grid">${mineL.map(([q,i])=>cell(q,i)).join('')||'<p class="dim">No picks yet.</p>'}</div>`;
+  const full=`<details><summary>All picks so far</summary><div class="grid">${S.seq.slice(0,S.i).map(cell).join('')}</div></details>`;
+  if(done){
+    const all=b.rosters.map(r=>({id:r.roster_id,v:lineup(b,b.cfg.keepers?S.have[r.roster_id]:[...(r.players||[]).map(String),...S.have[r.roster_id]])})).sort((x,y)=>y.v-x.v), at=all.findIndex(x=>+x.id===+b.mock.me)+1;
+    return `<div class="card hot"><div class="dim">Draft complete</div><div class="big">${esc(name(b,b.mock.me))} ranks ${at} of ${all.length}</div><p class="dim">By projected ${DRAFT_YEAR} points from each team's best starters.</p></div>${ctl}<ol class="list2">${all.map((x,i)=>`<li class="it${+x.id===+b.mock.me?' me':''}"><span class="n">${i+1}</span><b>${esc(name(b,x.id))}</b><span></span><span class="r">${n0(x.v)}<small>points</small></span></li>`).join('')}</ol>${team}${full}`;
+  }
+  const q=S.seq[S.i], od=b.odds??=odds(b,S)||{}, last=mineL.length?mineL.at(-1)[1]+1:0, since=S.seq.slice(0,S.i).map((x,i)=>[x,i]).slice(last).slice(-12);
+  return `<div class="card hot"><div class="dim">You're on the clock</div><div class="big">Pick ${no(q.r,q.k)} <span class="dim">${S.i+1} overall</span></div>${od.at?`<p class="dim">Your next pick is ${no(od.at.r,od.at.k)}. The percentage is how often each player lasted until then in 100 quick simulations.</p>`:'<p class="dim">This is your last pick.</p>'}</div>${ctl}
+  ${since.length?`<details${S.i<30?'':' open'}><summary>Picked since your last turn</summary><div class="grid">${since.map(([x,i])=>cell(x,i)).join('')}</div></details>`:''}
+  ${posSeg('mpos',b.mpos)}<div class="list2">${S.avail.filter(p=>!b.mpos||p.pos===b.mpos).slice(0,24).map(p=>`<div class="it"><span class="n">${p.lad}</span><span><b>${esc(p.name)}</b><small>${sub(b,p)}</small>${od.at?`<small>${Math.round(100*(od.c[p.id]||0)/od.N)}% to last</small>`:''}</span>${pill(p)}<button class="go" data-a="mockPick" data-v="${esc(p.id)}" aria-label="Draft ${esc(p.name)}">Draft</button></div>`).join('')||'<p class="dim">Nobody left at this position.</p>'}</div>${team}${full}`;
+}
+
+/* ---------- trades ---------- */
+const ORD=['1st','2nd','3rd','4th','5th','6th','7th'];
+function pickFc(b,p){ // FantasyCalc splits each round into early, mid and late picks
+  const third=['early','mid','late'][Math.min(2,Math.floor((p.k-1)/b.order.length*3))], w=third[0].toUpperCase()+third.slice(1), o=ORD[p.r-1];
+  return b.fc?.[`FP_${DRAFT_YEAR}_${third}_${p.r-1}`]??b.fc?.[`${DRAFT_YEAR} ${o} (${w})`]??b.fc?.[`FP_${DRAFT_YEAR}_${p.r-1}`]??b.fc?.[`${DRAFT_YEAR} ${o}`]??null;
+}
+function vTrade(b){
+  const T=b.trade??={a:myId(b),b:b.order.find(o=>+o.id!==+myId(b)).id,x:[],y:[]}, pk=picks(b), dyn=!b.cfg.keepers;
+  const curve=pool(b).map(p=>Math.max(0,p.vorp)).sort((x,y)=>y-x), pv=p=>curve[(p.r-1)*b.order.length+p.k-1]||0;
+  const asset=v=>v[0]==='p'?{v,p:b.m.by[v.slice(1)],t:b.m.by[v.slice(1)]?.name}:(q=>({v,k:q,t:q&&`${DRAFT_YEAR} pick ${no(q.r,q.k)}`}))(pk.find(q=>v==='k'+no(q.r,q.k)));
+  const side=(id,key,lab)=>{
+    const sel=T[key], ps=rosterPlayers(b,id).sort((x,y)=>dyn&&b.fc?(b.fc[y.id]||0)-(b.fc[x.id]||0):x.lad-y.lad).filter(p=>!sel.includes('p'+p.id)), ks=pk.filter(q=>+q.owner===+id&&!sel.includes('k'+no(q.r,q.k)));
+    return `<div class="card"><label style="display:block">${lab}<select data-c="tteam" data-v="${key}" aria-label="${lab} team" style="width:100%;margin-top:6px">${teamOpts(b,id)}</select></label><div class="chips" style="margin:10px 0">${sel.map(asset).map(a=>`<button data-a="tdrop" data-v="${key},${esc(a.v)}" aria-label="Remove ${esc(a.t)}">${esc(a.t)} ✕</button>`).join('')||'<span>Nothing added yet</span>'}</div><select data-c="tadd" data-v="${key}" aria-label="Add to ${lab}" style="width:100%"><option value="">Add a player or pick</option><optgroup label="Players">${ps.map(p=>`<option value="p${esc(p.id)}">${esc(p.name)}, ${p.pos}</option>`).join('')}</optgroup><optgroup label="${DRAFT_YEAR} picks">${ks.map(q=>`<option value="k${no(q.r,q.k)}">${no(q.r,q.k)}${+q.from!==+q.owner?' from '+esc(name(b,q.from)):''}</option>`).join('')}</optgroup></select></div>`};
+  let h=`<div class="two">${side(T.a,'x','Team A gives')}${side(T.b,'y','Team B gives')}</div>`;
+  if(+T.a===+T.b)return h+'<p class="warn">Choose two different teams.</p>';
+  if(!T.x.length&&!T.y.length)return h+`<p class="dim">${dyn?'Dynosaurs trades use long-term dynasty values from FantasyCalc, plus the change to each 2027 starting lineup.':`Mr. Football trades count only what carries into ${DRAFT_YEAR}: each team's best ${keepN(b)} keepers and its picks. A fourth keeper-quality player adds nothing.`}</p>`;
+  const X=T.x.map(asset),Y=T.y.map(asset), sg=v=>`<span class="${v>=0?'up':'down'}">${v>=0?'+':'−'}${n0(Math.abs(v))}</span>`;
+  const after=(id,out,inn)=>{const s=new Set(rosterPlayers(b,id).map(p=>p.id));out.forEach(a=>a.p&&s.delete(a.p.id));inn.forEach(a=>a.p&&s.add(a.p.id));return [...s]};
+  const fcOf=a=>a.p?b.fc?.[a.p.id]??null:pickFc(b,a.k), fcSum=l=>l.reduce((s,a)=>s+(fcOf(a)||0),0), none=[...X,...Y].filter(a=>fcOf(a)==null).map(a=>a.t);
+  const A=name(b,T.a),B=name(b,T.b), verdict=(da,scale,unit)=>Math.abs(da)<=scale*.08?'Close to even':`Favors ${esc(da>0?A:B)} by ${n0(Math.abs(da))} ${unit}`;
+  const long=()=>{const gx=fcSum(X),gy=fcSum(Y);return {gx,gy,html:`<div class="it"><span></span><b>${esc(A)} gives</b><span></span><span class="r">${n0(gx)}</span></div><div class="it"><span></span><b>${esc(B)} gives</b><span></span><span class="r">${n0(gy)}</span></div>${none.length?`<p class="warn">No dynasty value found for ${esc(none.join(', '))}, so it counts as zero.</p>`:''}`}};
+  if(dyn){
+    if(b.fc){const l=long();h+=`<div class="card hot"><div class="big">${verdict(l.gy-l.gx,Math.max(l.gx,l.gy),'value')}</div><p class="dim">Long-term dynasty value</p></div>${l.html}`}
+    else h+=`<p class="${b.fcErr?'warn':'dim'}">${b.fcErr?"Couldn't load FantasyCalc dynasty values, so only the lineup change is shown.":'Loading dynasty values…'}</p>`;
+    const d=(id,o,i)=>lineup(b,after(id,o,i))-lineup(b,rosterPlayers(b,id).map(p=>p.id));
+    h+=`<h2>${DRAFT_YEAR} starting lineup</h2><div class="it"><span></span><b>${esc(A)}</b><span></span><span class="r">${sg(d(T.a,X,Y))}<small>points</small></span></div><div class="it"><span></span><b>${esc(B)}</b><span></span><span class="r">${sg(d(T.b,Y,X))}<small>points</small></span></div>`;
+  }else{
+    const kv=ids=>ids.map(x=>Math.max(0,b.m.by[x].vorp)).sort((x,y)=>y-x).slice(0,keepN(b)).reduce((s,v)=>s+v,0), pks=l=>l.reduce((s,a)=>s+(a.k?pv(a.k):0),0);
+    const net=(id,o,i)=>{const k=kv(after(id,o,i))-kv(rosterPlayers(b,id).map(p=>p.id)),p=pks(i)-pks(o);return {k,p,t:k+p}}, a=net(T.a,X,Y), z=net(T.b,Y,X);
+    const gap=a.t-z.t, line=(n,r)=>`<div class="it"><span></span><span><b>${esc(n)}</b><small>Keepers ${sg(r.k)}, picks ${sg(r.p)}</small></span><span></span><span class="r">${sg(r.t)}<small>points</small></span></div>`;
+    h+=`<div class="card hot"><div class="big">${Math.abs(gap)<8?'Close to even':a.t>0&&z.t>0?'Helps both, '+esc(gap>0?A:B)+' more':'Better for '+esc(gap>0?A:B)}</div><p class="dim">Change in projected ${DRAFT_YEAR} points over replacement from keepers and picks</p></div>${line(A,a)}${line(B,z)}`;
+    if(b.fc)h+=`<h2>Long-term value</h2><p class="dim">Dynasty value matters more from 2028, when you keep ${b.cfg.defaultKeepers}. Pick values here assume a rookie draft, so read them loosely.</p>${long().html}`;
+  }
+  return h+'<div class="row"><button data-a="treset">Clear trade</button></div><p class="dim">These are estimates. Adding up values tends to flatter the side sending several smaller pieces for one star.</p>';
+}
+
+/* ---------- page ---------- */
+const VIEWS={picks:['Picks','<path d="M4 6h16M4 12h16M4 18h10"/>'],board:['Board','<path d="M5 20V10M12 20V4M19 20v-7"/>'],mock:['Mock','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],keepers:['Keepers','<path d="M6 4h12v16l-6-4-6 4z"/>'],trade:['Trade','<path d="M4 8h15l-4-4M20 16H5l4 4"/>']};
+const cfgOf=()=>LEAGUES.find(c=>c.key===tab), viewOf=()=>view==='keepers'&&!cfgOf().keepers?'picks':view;
+function showTab(){
+  $('tabs').innerHTML=LEAGUES.map(c=>`<button data-tab="${c.key}" aria-pressed="${c.key===tab}">${esc(c.title)}</button>`).join('');
+  $('nav').innerHTML=Object.entries(VIEWS).filter(([k])=>k!=='keepers'||cfgOf().keepers).map(([k,[t,i]])=>`<button data-view="${k}" aria-pressed="${k===viewOf()}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${t}</button>`).join('');
+  LEAGUES.forEach(c=>{const s=$('s-'+c.key);if(s)s.hidden=c.key!==tab});
+  redraw();
+}
+function redraw(){const b=boards[tab];if(b)draw(b)}
+function draw(b){
+  if(b.cfg.key!==tab)return;
+  LEAGUES.forEach(c=>{if(c.key!==tab&&boards[c.key])$('s-'+c.key).innerHTML=''}); // keep ids unique
+  const el=$('s-'+tab), v=viewOf();
+  if(v==='picks'){el.innerHTML=vPicks(b);return}
+  if(!adp){if(!adpErr)loadAdp();el.innerHTML=adpErr?`<p class="warn">${esc(adpErr)}</p><button data-a="adpRetry">Try again</button>`:'<p class="dim">Loading projections…</p>';return}
+  const m=model(b), warn=(adp.season!==DRAFT_YEAR?`<p class="warn">The projections source now covers ${esc(adp.season||'another season')}, not ${DRAFT_YEAR}.</p>`:'')+(Object.keys(m.own).length?'':'<p class="warn">Sleeper lists no players on these rosters, so keepers and trades will be empty.</p>');
+  el.innerHTML=warn+{board:vBoard,mock:vMock,keepers:vKeepers,trade:vTrade}[v](b);
+}
+const act={
+  sort(b,v){b.sort=v;b.max=0},bpos(b,v){b.bpos=v;b.max=0},mpos(b,v){b.mpos=v},more(b){b.max=(b.max||100)+100},
+  adpRetry(){adpErr=''},edit(b){b.editing=!b.editing},
+  resetOrder(b){store.set('do-order2-'+b.cur.league_id,null);loadLeague(b.cfg);return true},
+  move(b,v){const [i,d]=v.split(',').map(Number),a=b.order,j=i+d;[a[i],a[j]]=[a[j],a[i]];b.edited=true;b.warn=['Using the order you edited on this device, not the fixed order.'];store.set('do-order2-'+b.cur.league_id,a.map(o=>o.id))},
+  keep(b,v){const i=v.indexOf(','),id=v.slice(0,i),p=v.slice(i+1),k=[...keepersOf(b,id)],n=keepN(b);b.keepMsg='';
+    if(k.includes(p))k.splice(k.indexOf(p),1);else if(k.length<n)k.push(p);else{b.keepMsg=`${name(b,id)} already has ${n} keepers. Remove one first.`;return}
+    b.keep[id]=k;store.set('do-keep-'+b.cur.league_id,b.keep)},
+  keepReset(b){b.keep={};b.keepMsg='';store.set('do-keep-'+b.cur.league_id,null)},
+  mockStart(b){b.mock={me:+$('as').value,made:[]};b.mockMsg='';b.mpos='';runBots(b);scrollTo(0,0)},
+  mockPick(b,v){b.mock.made.push(v);runBots(b);scrollTo(0,0)},
+  mockAuto(b){runBots(b,true);scrollTo(0,0)},
+  mockUndo(b){const s=picks(b);let i=b.mock.made.length-1;while(i>=0&&+s[i].owner!==+b.mock.me)i--;if(i>=0){b.mock.made.length=i;b.odds=null;store.set('do-mock-'+b.cur.league_id,{...b.mock,sig:sig(b)})}},
+  mockReset(b){b.mock=null;b.odds=null;b.mockMsg='';store.set('do-mock-'+b.cur.league_id,null)},
+  tdrop(b,v){const i=v.indexOf(','),k=v.slice(0,i);b.trade[k]=b.trade[k].filter(x=>x!==v.slice(i+1))},treset(b){b.trade.x=[];b.trade.y=[]}
+};
+const chg={
+  filter(b,e){b.filter=e.value},avail(b,e){b.avail=e.checked;b.max=0},
+  tteam(b,e){const k=e.dataset.v;b.trade[k==='x'?'a':'b']=+e.value;b.trade[k]=[]},tadd(b,e){if(e.value)b.trade[e.dataset.v].push(e.value)}
+};
 $('f').onsubmit=e=>{e.preventDefault();const u=$('user').value.trim().replace(/^@/,'');u?load(u):msg('Enter a Sleeper username first.','warn')};
-$('out').addEventListener('change',e=>{
-  const s=e.target.dataset;
-  if(s.filter){const b=boards[s.filter];b.filter=e.target.value;draw(b)}
-  if(s.choose&&e.target.value){store.set('do-league-'+s.choose,e.target.value);loadLeague(LEAGUES.find(c=>c.key===s.choose))}
-});
+$('tabs').onclick=e=>{const k=e.target.closest('button')?.dataset.tab;if(k){tab=k;store.set('do-tab',k);showTab();scrollTo(0,0)}};
+$('nav').onclick=e=>{const k=e.target.closest('button')?.dataset.view;if(k){view=k;store.set('do-view',k);showTab();scrollTo(0,0)}};
 $('out').addEventListener('click',e=>{
   const s=e.target.closest('button')?.dataset; if(!s)return;
-  if(s.retry)loadLeague(LEAGUES.find(c=>c.key===s.retry));
-  if(s.edit){const b=boards[s.edit];b.editing=!b.editing;draw(b)}
-  if(s.reset){store.set('do-order2-'+boards[s.reset].cur.league_id,null);loadLeague(LEAGUES.find(c=>c.key===s.reset))}
-  if(s.move){
-    const [k,i,d]=s.move.split(','), b=boards[k], a=b.order, j=+i+ +d;
-    [a[i],a[j]]=[a[j],a[i]]; b.edited=true; b.warn=["Using the order you edited on this device, not the fixed order."];
-    store.set('do-order2-'+b.cur.league_id,a.map(o=>o.id)); draw(b);
-  }
+  if(s.retry)return loadLeague(LEAGUES.find(c=>c.key===s.retry));
+  const b=boards[tab]; if(s.a&&b&&!act[s.a](b,s.v))draw(b);
 });
-const saved=store.get('do-user'); if(saved){$('user').value=saved;load(saved)}
+$('out').addEventListener('change',e=>{
+  const s=e.target.dataset, b=boards[tab];
+  if(s.choose&&e.target.value){store.set('do-league-'+s.choose,e.target.value);loadLeague(LEAGUES.find(c=>c.key===s.choose))}
+  else if(s.c&&b){chg[s.c](b,e.target);draw(b)}
+});
+$('out').addEventListener('input',e=>{const b=boards[tab];if(e.target.id==='q'&&b){b.q=e.target.value;b.max=0;$('rows').innerHTML=boardRows(b)}});
+const saved=store.get('do-user'); showTab(); if(saved){$('user').value=saved;load(saved)}
 }
 </script>
 </body>
