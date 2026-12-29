@@ -3,309 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sleeper draft board</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<title>2027 draft order</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0a1226;--panel:#121d38;--line:#26365c;--ink:#eef2fb;--dim:#a3b1d0;--amber:#ffb52e;--live:#ff6b57}
+:root{color-scheme:dark;--bg:#0a1226;--panel:#121d38;--line:#26365c;--ink:#eef2fb;--dim:#a3b1d0;--amber:#ffb52e;--warn:#ffaea3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
-.wrap{max-width:1500px;margin:auto;padding:0 16px}
-header{padding:20px 0 12px}h1{font-size:36px}
-form,.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-input[type=text],select,button{font:600 16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px}
-input[type=text]{flex:1 1 170px;max-width:300px}
-button{cursor:pointer}button.go,button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#171000}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+h1,h2,h3,.no{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:20px 16px 60px}
+h1{font-size:36px}h2{font-size:28px}h3{font-size:21px;margin:22px 0 8px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input,select,button{font:600 16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;max-width:100%}
+input{flex:1 1 170px;max-width:300px}button{cursor:pointer}
+button.go{background:var(--amber);border-color:var(--amber);color:#171000}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
-[hidden]{display:none!important}
-#msg{margin:14px 0;color:var(--dim)}#msg.err{color:#ffaea3}
-#index{border-top:1px solid var(--line);margin:16px 0 36px}
-.lg{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
-.lg h3{font-size:21px}.lg small,.meta{color:var(--dim);font-size:14px}
-.dr{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:6px 8px;font-weight:500;border-radius:6px}
-.dr:hover{background:var(--panel)}
-.st{font-weight:600;font-size:14px;color:var(--dim)}.st.live{color:var(--live)}.st.up{color:var(--amber)}
-@media(max-width:640px){.lg{grid-template-columns:minmax(0,1fr)}.dr{padding-left:0}}
-.board{margin-bottom:56px}
-.top{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:2px solid var(--amber)}
-.ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:10px 0 8px}.ttl h2{font-size:25px}
-.ttl button{min-height:36px;font-size:14px;padding:0 10px;margin-left:auto}
-.hd{overflow:hidden}.bd{overflow-x:auto}
-.g{display:grid;grid-template-columns:40px repeat(var(--n),minmax(112px,1fr));gap:3px}
-.hd .t{padding:4px 6px 6px;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t.me{color:var(--amber)}
-.r{position:sticky;left:0;z-index:1;background:var(--bg);display:grid;place-items:center;font-size:22px;color:var(--amber)}
-.g+.g{margin-top:3px}.bd{padding:3px 0 8px}
-.c{height:62px;border-radius:4px;padding:5px 7px;background:var(--panel);font-size:13px;line-height:1.2;overflow:hidden;position:relative}
-.c b{display:block;font:700 18px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c i{font-style:normal;display:flex;justify-content:space-between;gap:4px;white-space:nowrap}
-.c em{font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c.me{box-shadow:inset 0 0 0 2px var(--amber)}
-.c.open{color:var(--dim)}.c.clock{background:var(--amber);color:#171000}
-.QB{background:#8c2f52}.RB{background:#17695a}.WR{background:#26599c}.TE{background:#8a5215}.K{background:#6a4593}.DEF{background:#6b4a3c}.OT{background:#454f68}
-.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;padding:8px 0}
-.key{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.key span{padding:2px 9px;border-radius:4px}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+p{margin:8px 0;max-width:75ch}.dim{color:var(--dim)}.warn{color:var(--warn)}
+section{margin-top:44px}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--amber);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:5px}
+.p{background:var(--panel);border-radius:5px;padding:7px 10px;min-height:76px}
+.p .no{color:var(--amber);font-size:20px}
+.p b{display:block;line-height:1.2;overflow-wrap:anywhere}.p small{display:block;color:var(--dim);font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.p.traded{background:#1f3a68}.p.traded small{color:#c9d7f5}
+.p.me{box-shadow:inset 0 0 0 2px var(--amber)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+li .no{font-size:22px;color:var(--amber)}li small{display:block;color:var(--dim);font-size:14px}
+li button{padding:0 14px}li.me b{color:var(--amber)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>Sleeper draft board</h1>
+<h1>2027 draft order</h1>
 <form id="f">
-<input type="text" id="user" aria-label="Sleeper username" placeholder="Sleeper username" autocomplete="off" autocapitalize="none" spellcheck="false">
-<select id="season" aria-label="Season"></select>
-<button class="go">Load drafts</button>
-<button type="button" id="demo">Try sample data</button>
+<input id="user" aria-label="Sleeper username" placeholder="Sleeper username" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button class="go">Load picks</button>
 </form>
-<div id="msg" role="status">Enter your Sleeper username. It's public data, so there's no password.</div>
-<div class="bar" id="tools" hidden>
-<select id="filter" aria-label="Draft status"><option value="">All drafts</option><option value="live">Live now</option><option value="up">Upcoming</option><option value="done">Completed</option></select>
-<button id="mine" aria-pressed="false">My picks only</button>
-<button id="follow" aria-pressed="false">Follow live pick</button>
-<div class="key"><span class="QB">QB</span><span class="RB">RB</span><span class="WR">WR</span><span class="TE">TE</span><span class="K">K</span><span class="DEF">DEF</span></div>
-</div>
-</header>
-<div id="index" hidden></div>
-<main id="boards"></main>
+<p id="msg" role="status" class="dim">Enter your Sleeper username. It's public data, so there's no password.</p>
+<main id="out"></main>
 </div>
 <script>
 {
+/* ---------- league rules: edit these when the rules change ---------- */
+const DRAFT_YEAR=2027;
+const LEAGUES=[
+  {key:'mrf', title:'Mr. Football', match:/mr\.?\s*football/i, rule:'sleeperOrder',
+   keepers:{2027:3}, defaultKeepers:8},   // 2027 is the refresh year; keepers cost no picks
+  {key:'dyno', title:'Dynosaurs', match:/d[iy]n[oa]\s*saur/i, rule:'maxpf'}
+];
+
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const API='https://api.sleeper.app/v1';
-const POLL_LIVE=8000, POLL_UPCOMING=60000;
-const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const BASE=DRAFT_YEAR-1;
+let me=null, old=[], next=[], boards={}, run=0;
 
-let sample=false, run=0, me=null, leagues=[], drafts=[], io=null, mineOnly=false, follow=false;
-
-async function api(path){
-  if(sample)return sampleApi(path);
-  const r=await fetch(API+path,{cache:'no-store'});
+async function api(p){
+  const r=await fetch('https://api.sleeper.app/v1'+p);
   if(r.status===404)return null;
-  if(r.status===429)throw Error('Sleeper is rate limiting requests. Wait a minute and load again.');
-  if(!r.ok)throw Error('Sleeper returned an error ('+r.status+').');
+  if(!r.ok)throw Error(r.status===429?'Sleeper is rate limiting requests. Wait a minute and load again.':'Sleeper returned an error ('+r.status+').');
   return r.json();
 }
-const explain=e=>e instanceof TypeError?"Couldn't reach Sleeper. If you're in a file preview, open this file in a web browser instead.":e.message;
-function msg(t,err){$('msg').textContent=t;$('msg').className=err?'err':''}
+const explain=e=>e instanceof TypeError?"Couldn't reach Sleeper. Check your connection and try again.":e.message;
+function msg(t,c='dim'){$('msg').textContent=t;$('msg').className=c}
+const pts=(r,k)=>r.settings?.[k]==null?null:+r.settings[k]+(+r.settings[k+'_decimal']||0)/100;
+const fmt=n=>n==null?'unknown':n.toLocaleString([],{minimumFractionDigits:2,maximumFractionDigits:2});
 
-/* ---------- draft helpers ---------- */
-const kind=d=>d.status==='complete'?'done':d.status==='pre_draft'?'up':'live';
-const statusText=d=>({complete:'Complete',pre_draft:'Upcoming',drafting:'Live',paused:'Paused'})[d.status]||String(d.status||'Unknown');
-const teamsOf=d=>+d.settings?.teams||Object.keys(d.slot_to_roster_id||{}).length||12;
-const roundsOf=d=>+d.settings?.rounds||0;
-const when=d=>d.start_time?new Date(+d.start_time).toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'No date set';
-const pool=d=>({1:'Rookie draft',2:'Veteran draft'})[d.settings?.player_type]||'Draft';
-const typeText=d=>({snake:'Snake',linear:'Linear',auction:'Auction'})[d.type]||String(d.type||'');
-const leagueType=l=>({0:'Redraft',1:'Keeper',2:'Dynasty'})[l.settings?.type]||'';
-function forward(d,r){ // does round r run from slot 1 upward?
-  if(d.type!=='snake')return true;
-  const rev=+d.settings?.reversal_round||0, odd=r%2===1;
-  return rev&&r>=rev?!odd:odd;
-}
-const slotPick=(d,r,s)=>forward(d,r)?s:teamsOf(d)-s+1;
-const label=(d,r,s)=>r+'.'+String(slotPick(d,r,s)).padStart(2,'0');
-const originalRoster=(d,s)=>d.slot_to_roster_id?.[s];
-function ownerRoster(d,r,s){
-  const o=originalRoster(d,s);
-  const t=(d._traded||[]).find(t=>+t.round===r&&String(t.roster_id)===String(o)&&(!t.season||String(t.season)===String(d.season)));
-  return t?t.owner_id:o;
-}
-function teamName(d,roster){
-  const L=d._league, r=L?._rosters?.find(x=>String(x.roster_id)===String(roster));
-  const u=r&&L._users?.find(x=>x.user_id===r.owner_id);
-  return u?(u.metadata?.team_name||u.display_name||'Team '+roster):roster!=null?'Team '+roster:'';
-}
-function myRoster(d){
-  const r=d._league?._rosters?.find(x=>x.owner_id===me.user_id||(x.co_owners||[]).includes(me.user_id));
-  return r?String(r.roster_id):null;
-}
-function isMine(d,r,s,p){
-  const mr=myRoster(d);
-  if(mr){const o=p?.roster_id||ownerRoster(d,r,s);return String(o)===mr}
-  return p?.picked_by?p.picked_by===me.user_id:+d.draft_order?.[me.user_id]===s;
-}
-
-/* ---------- load ---------- */
-async function load(name,season){
-  const id=++run; io?.disconnect(); drafts=[];leagues=[];
-  $('boards').innerHTML='';$('index').hidden=$('tools').hidden=true;msg('Loading leagues…');
+/* ---------- loading ---------- */
+async function load(name){
+  const id=++run; boards={}; $('out').innerHTML=''; msg('Loading your leagues…');
   try{
     me=await api('/user/'+encodeURIComponent(name));
     if(id!==run)return;
-    if(!me?.user_id)throw Error('No Sleeper user called "'+name+'". Check the spelling. Use the username, not the team name.');
-    const [ls,ud]=await Promise.all([api(`/user/${me.user_id}/leagues/nfl/${season}`),api(`/user/${me.user_id}/drafts/nfl/${season}`)]);
+    if(!me?.user_id)throw Error('No Sleeper user called "'+name+'". Use your username, not your team name.');
+    const [a,b]=await Promise.all([api(`/user/${me.user_id}/leagues/nfl/${BASE}`),api(`/user/${me.user_id}/leagues/nfl/${DRAFT_YEAR}`)]);
     if(id!==run)return;
-    leagues=ls||[];
-    let failed=0;
-    const lists=await Promise.all(leagues.map(l=>api(`/league/${l.league_id}/drafts`).catch(()=>{failed++;return null})));
-    if(id!==run)return;
-    leagues.forEach((l,i)=>{l._drafts=lists[i]||[];l._failed=!lists[i];l._drafts.forEach(d=>d._league=l)});
-    const seen=new Set(leagues.flatMap(l=>l._drafts.map(d=>d.draft_id)));
-    const other=(ud||[]).filter(d=>!seen.has(d.draft_id));
-    for(const d of other){ // drafts the league lists missed, plus mocks
-      const l=leagues.find(l=>l.league_id===d.league_id);
-      if(l){d._league=l;l._drafts.push(d)}
-    }
-    const mocks=other.filter(d=>!d._league);
-    if(mocks.length)leagues.push({name:'Mock and other drafts',_mock:true,_drafts:mocks});
-    const rank={live:0,up:1,done:2};
-    leagues.forEach(l=>l._drafts.sort((a,b)=>rank[kind(a)]-rank[kind(b)]||(b.start_time||0)-(a.start_time||0)));
-    const best=l=>Math.min(3,...l._drafts.map(d=>rank[kind(d)]));
-    leagues.sort((a,b)=>best(a)-best(b));
-    drafts=leagues.flatMap(l=>l._drafts);
-    if(!sample){store.set('sdb-user',name)}
-    if(!leagues.length){msg(`No leagues or drafts for ${me.display_name||name} in ${season}. Try another season.`);return}
-    const real=leagues.filter(l=>!l._mock).length;
-    msg(`${sample?'Sample data. ':''}${me.display_name||name}: ${real} league${real===1?'':'s'}, ${drafts.length} draft${drafts.length===1?'':'s'} in ${season}.${failed?` ${failed} league(s) didn't load.`:''}`,failed>0);
-    $('tools').hidden=$('index').hidden=false;
-    draw();
-  }catch(e){if(id===run)msg(explain(e),true)}
-}
-function shown(){const f=$('filter').value;return drafts.filter(d=>!f||kind(d)===f)}
-
-function draw(){
-  const vis=new Set(shown()), f=$('filter').value;
-  $('index').innerHTML=leagues.map(l=>{
-    const ds=l._drafts.filter(d=>vis.has(d)); if(f&&!ds.length)return'';
-    const sub=[leagueType(l),l.total_rosters&&l.total_rosters+' teams'].filter(Boolean).join(', ');
-    return `<div class="lg"><div><h3>${esc(l.name)}</h3><small>${esc(sub)}</small></div><div>${ds.map(d=>`<button class="dr" data-go="${esc(d.draft_id)}"><span class="st ${kind(d)}">${esc(statusText(d))}</span><span>${esc(pool(d))}</span><span class="meta">${esc(typeText(d))}, ${roundsOf(d)} rounds, ${esc(when(d))}</span></button>`).join('')||`<span class="meta">${l._failed?'Drafts didn\'t load':'No draft this season'}</span>`}</div></div>`;
-  }).join('')||'<p class="meta">No drafts match this filter.</p>';
-  $('boards').innerHTML=[...vis].map(d=>`<section class="board" id="b-${esc(d.draft_id)}"><div class="top"><div class="ttl"></div><div class="hd"></div></div><div class="body"></div></section>`).join('');
-  io?.disconnect();
-  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);const d=drafts.find(d=>'b-'+d.draft_id===e.target.id);if(d)open(d)}}),{rootMargin:'700px'});
-  for(const d of vis){paint(d);io.observe($('b-'+d.draft_id))}
+    old=a||[]; next=b||[]; store.set('do-user',name);
+    msg(`Loaded for ${me.display_name||name}.`);
+    $('out').innerHTML=LEAGUES.map(c=>`<section id="s-${c.key}"><div class="top"><h2>${esc(c.title)}</h2></div><p class="dim">Loading…</p></section>`).join('');
+    LEAGUES.forEach(c=>loadLeague(c,id));
+  }catch(e){if(id===run)msg(explain(e),'warn')}
 }
 
-async function open(d){
-  if(d._ready||d._busy)return paint(d);
-  d._busy=true;d._err='';
-  const L=d._league;
-  try{
-    if(L&&!L._people)L._people=Promise.all([api(`/league/${L.league_id}/rosters`),api(`/league/${L.league_id}/users`)]).then(([r,u])=>{L._rosters=r||[];L._users=u||[]}).catch(e=>{L._people=null;throw e});
-    await Promise.all([L?._people,refresh(d)]);
-    d._ready=true;
-  }catch(e){d._err=explain(e)}
-  d._busy=false;paint(d);
-}
-async function refresh(d){
-  const [full,picks,traded]=await Promise.all([api('/draft/'+d.draft_id),api(`/draft/${d.draft_id}/picks`),api(`/draft/${d.draft_id}/traded_picks`)]);
-  if(full)Object.assign(d,full);
-  d._picks=picks||[];d._traded=traded||[];d._at=Date.now();
-}
-
-/* ---------- render ---------- */
-function pickCell(d,p,r,s,mine){
-  const m=p.metadata||{}, pos=m.position||'', cls=['QB','RB','WR','TE','K','DEF'].includes(pos)?pos:'OT';
-  const nm=m.last_name?(m.first_name?m.first_name[0]+'. ':'')+m.last_name:'Player '+p.player_id;
-  const orig=originalRoster(d,s), moved=d.type!=='auction'&&p.roster_id&&orig!=null&&String(orig)!==String(p.roster_id);
-  const tag=d.type==='auction'?(m.amount!=null?'$'+m.amount:''):label(d,r,s);
-  return `<div class="c ${cls}${mine?' me':''}" title="${esc((m.first_name||'')+' '+(m.last_name||''))}"><i><span>${esc(pos)} ${esc(m.team||'')}</span><span>${esc(tag)}</span></i><b>${esc(nm)}</b><em>${moved?'to '+esc(teamName(d,p.roster_id)):p.is_keeper?'Keeper':''}</em></div>`;
-}
-function openCell(d,r,s,mine,clock){
-  const own=ownerRoster(d,r,s), moved=String(own)!==String(originalRoster(d,s));
-  return `<div class="c open${mine?' me':''}${clock?' clock':''}"><i><span>${clock?'On clock':''}</span><span>${label(d,r,s)}</span></i><em>${moved?'to '+esc(teamName(d,own)):''}</em></div>`;
-}
-function paint(d){
-  const el=$('b-'+d.draft_id); if(!el)return;
-  const n=teamsOf(d), picks=d._picks||[], total=n*roundsOf(d);
-  const orderSet=!!d.draft_order||picks.length>0;
-  el.querySelector('.ttl').innerHTML=`<h2>${esc(d._league?.name||d.metadata?.name||'Mock draft')}</h2><span>${esc(pool(d))}</span><span class="st ${kind(d)}">${esc(statusText(d))}</span><span class="meta">${kind(d)==='live'?`${picks.length} of ${total} picks`:esc(when(d))}${d._ready&&!orderSet?', order not set yet':''}</span>${kind(d)==='live'&&d._ready&&!mineOnly?`<button data-clock="${esc(d.draft_id)}">Current pick</button>`:''}`;
-  const hd=el.querySelector('.hd'), body=el.querySelector('.body');
-  if(!d._ready){
-    hd.innerHTML='';
-    body.style.minHeight=mineOnly?'140px':roundsOf(d)*65+30+'px';
-    body.innerHTML=d._err?`<p>${esc(d._err)} <button data-retry="${esc(d.draft_id)}">Try again</button></p>`:'<p class="meta">Loading picks…</p>';
+async function loadLeague(cfg,id=run){
+  const el=$('s-'+cfg.key), pickId=store.get('do-league-'+cfg.key);
+  const cur=old.find(l=>l.league_id===pickId)||old.find(l=>cfg.match.test(l.name));
+  if(!cur){
+    el.innerHTML=`<div class="top"><h2>${esc(cfg.title)}</h2></div><p class="warn">No ${BASE} league with this name. Choose it here:</p><select data-choose="${cfg.key}" aria-label="Choose league"><option value="">Choose a league</option>${old.map(l=>`<option value="${esc(l.league_id)}">${esc(l.name)}</option>`).join('')}</select>`;
     return;
   }
-  body.style.minHeight='';
-  const auction=d.type==='auction', at={}; let rounds=roundsOf(d);
-  if(auction){ // no rounds in an auction: stack each team's wins in order
-    const cnt={};
-    [...picks].sort((a,b)=>a.pick_no-b.pick_no).forEach(p=>{cnt[p.draft_slot]=(cnt[p.draft_slot]||0)+1;at[cnt[p.draft_slot]+'-'+p.draft_slot]=p});
-    rounds=Math.max(1,...Object.values(cnt));
-  }else picks.forEach(p=>at[p.round+'-'+p.draft_slot]=p);
-  let clock='';
-  if(kind(d)==='live'&&!auction)outer:for(let r=1;r<=rounds;r++)for(let k=1;k<=n;k++){const s=forward(d,r)?k:n-k+1;if(!at[r+'-'+s]){clock=r+'-'+s;break outer}}
-  const cell=(r,s)=>{const p=at[r+'-'+s], mine=isMine(d,r,s,p);
-    return p?pickCell(d,p,r,s,mine):auction?'<div class="c open"></div>':openCell(d,r,s,mine,clock===r+'-'+s)};
-  if(mineOnly){
-    hd.innerHTML='';const out=[];
-    for(let r=1;r<=rounds;r++)for(let k=1;k<=n;k++){const s=forward(d,r)?k:n-k+1,p=at[r+'-'+s];if(isMine(d,r,s,p)&&(p||!auction))out.push(cell(r,s))}
-    body.innerHTML=`<div class="mine">${out.join('')||'<p class="meta">You have no picks in this draft.</p>'}</div>`;return;
+  try{
+    const nl=next.find(l=>l.previous_league_id===cur.league_id)||next.find(l=>cfg.match.test(l.name));
+    const src=nl||cur; // once Sleeper renews the league, it holds the latest owners and trades
+    const [rosters,users,trOld,trNew,dOld,dNew]=await Promise.all([
+      api(`/league/${src.league_id}/rosters`),api(`/league/${src.league_id}/users`),
+      api(`/league/${cur.league_id}/traded_picks`),nl?api(`/league/${nl.league_id}/traded_picks`):null,
+      api(`/league/${cur.league_id}/drafts`),nl?api(`/league/${nl.league_id}/drafts`):null]);
+    const b={cfg,cur,nl,rosters:rosters||[],users:users||[],notes:[],warn:[],filter:''};
+    b.trades=(trNew?.length?trNew:trOld||[]).filter(t=>+t.season===DRAFT_YEAR);
+    b.past=(dOld||[]).filter(d=>+d.season<=BASE&&d.status==='complete').sort((x,y)=>(y.start_time||0)-(x.start_time||0));
+    const up=[...(dNew||[]),...(dOld||[])].filter(d=>+d.season===DRAFT_YEAR);
+    up.sort((x,y)=>!!y.draft_order-!!x.draft_order);
+    b.draft=up[0]?(await api('/draft/'+up[0].draft_id))||up[0]:null;
+    if(b.draft)for(const t of await api(`/draft/${b.draft.draft_id}/traded_picks`)||[])if(!t.season||+t.season===DRAFT_YEAR){
+      b.trades=b.trades.filter(x=>!(+x.round===+t.round&&+x.roster_id===+t.roster_id)).concat(t);
+    }
+    await (cfg.rule==='maxpf'?maxpfOrder(b):sleeperOrder(b));
+    if(id!==run)return;
+    boards[cfg.key]=b; draw(b);
+  }catch(e){
+    if(id!==run)return;
+    el.innerHTML=`<div class="top"><h2>${esc(cfg.title)}</h2></div><p class="warn">${esc(explain(e))}</p><button data-retry="${cfg.key}">Try again</button>`;
   }
-  const slots=Array.from({length:n},(_,i)=>i+1), x=body.querySelector('.bd')?.scrollLeft||0;
-  const uid=s=>Object.keys(d.draft_order||{}).find(u=>+d.draft_order[u]===s);
-  hd.innerHTML=`<div class="g" style="--n:${n}"><div class="r"></div>${slots.map(s=>{
-    const ro=originalRoster(d,s), u=uid(s), nm=(d._league&&ro!=null&&teamName(d,ro))||(u===me.user_id?me.display_name:'')||'Team '+s;
-    const mine=myRoster(d)?String(ro)===myRoster(d):u===me.user_id;
-    return `<div class="t${mine?' me':''}" title="${esc(nm)}">${esc(nm)}</div>`}).join('')}</div>`;
-  body.innerHTML=`<div class="bd" tabindex="0" aria-label="Draft picks">${Array.from({length:rounds},(_,i)=>`<div class="g" style="--n:${n}"><div class="r num">${i+1}</div>${slots.map(s=>cell(i+1,s)).join('')}</div>`).join('')}</div>`;
-  const bd=body.querySelector('.bd');
-  bd.onscroll=()=>hd.scrollLeft=bd.scrollLeft; bd.scrollLeft=x; hd.scrollLeft=x;
-}
-function toClock(d){
-  const c=$('b-'+d.draft_id)?.querySelector('.clock');
-  c?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center',inline:'center'});
 }
 
-/* ---------- live updates ---------- */
-setInterval(async()=>{
-  if(document.hidden)return;
-  const id=run;
-  for(const d of shown()){
-    if(!d._ready||d._busy||kind(d)==='done')continue;
-    if(Date.now()-d._at<(kind(d)==='live'?POLL_LIVE:POLL_UPCOMING)-500)continue;
-    const sig=()=>JSON.stringify([d.status,d._picks,d._traded,d.draft_order,d.slot_to_roster_id,d.start_time]);
-    const was=sig(), k=kind(d); d._busy=true;
-    try{await refresh(d)}catch{d._at=Date.now()}
-    d._busy=false; if(id!==run)return;
-    if(sig()!==was){if(kind(d)!==k&&$('filter').value){draw();return}paint(d);if(follow&&kind(d)==='live')toClock(d)}
+/* ---------- Mr. Football: order comes from Sleeper, keepers cost no picks ---------- */
+function sleeperOrder(b){
+  const d=b.draft, n=b.rosters.length, keep=b.cfg.keepers[DRAFT_YEAR]??b.cfg.defaultKeepers;
+  b.notes.push(`Each team keeps ${keep} players${keep!==b.cfg.defaultKeepers?` in ${DRAFT_YEAR} (refresh year), instead of the usual ${b.cfg.defaultKeepers}`:''}. Keepers cost no picks, so the draft starts at round 1.`);
+  const ids=b.rosters.map(r=>r.roster_id); let order=[];
+  if(d){
+    const by=d.slot_to_roster_id||{};
+    for(let s=1;s<=n;s++){
+      const u=Object.keys(d.draft_order||{}).find(u=>+d.draft_order[u]===s);
+      order.push(by[s]??b.rosters.find(r=>r.owner_id===u)?.roster_id);
+    }
+    if(new Set(order).size!==n||order.some(x=>!ids.includes(x)))order=[];
   }
-},2000);
+  b.fromSleeper=order.length>0;
+  if(!order.length)b.warn.push(`Sleeper's data has no ${DRAFT_YEAR} draft order for this league, so the order below is a placeholder. Tap Edit order to set it.`);
+  else if(!d.draft_order)b.warn.push("Sleeper doesn't mark this draft's order as set. Check it against your league, and tap Edit order if it's wrong.");
+  if(!order.length)order=[...ids];
+  b.base=order;
+  const saved=store.get('do-order-'+b.cur.league_id);
+  if(saved?.length===n&&saved.every(x=>ids.includes(x))){order=saved;b.edited=true;b.warn=['Using the order you edited on this device, not Sleeper\'s.']}
+  b.order=order.map(id=>({id,why:''})); b.editable=true;
+  // rounds: Sleeper's draft if there is one, otherwise the roster spots left after keepers
+  const spots=(b.cur.roster_positions||[]).filter(p=>!/^(IR|TAXI)$/i.test(p)).length;
+  b.rounds=+d?.settings?.rounds||Math.max(1,spots-keep);
+  if(!d)b.notes.push(`Showing ${b.rounds} rounds: ${spots} roster spots minus ${keep} keepers.`);
+  setType(b,d||b.past[0],'snake');
+}
+
+/* ---------- Dynosaurs: MaxPF for non-playoff teams, then round eliminated ---------- */
+async function maxpfOrder(b){
+  const L=b.cur.league_id, start=+b.cur.settings?.playoff_week_start||15;
+  const [bracket,state,results]=await Promise.all([api(`/league/${L}/winners_bracket`),api('/state/nfl'),b.nl?api(`/league/${L}/rosters`):b.rosters]);
+  const T=(results||[]).map(r=>({id:r.roster_id,max:pts(r,'ppts'),pf:pts(r,'fpts')||0,wins:+r.settings?.wins||0}));
+  const n=T.length, cut=+b.cur.settings?.playoff_teams||6;
+  if(T.some(t=>t.max==null))b.warn.push("Sleeper didn't return MaxPF for every team, so this order isn't reliable.");
+  const regDone=b.cur.status==='complete'||+state?.season>BASE||(+state?.season===BASE&&(state.season_type==='post'||+state.week>=start));
+  // Championship path only: skip games fed by losers and 3rd/5th place games
+  const path=(bracket||[]).filter(m=>!m.t1_from?.l&&!m.t2_from?.l&&!(m.p>1));
+  let inIds=new Set(path.flatMap(m=>[m.t1,m.t2]).filter(x=>typeof x==='number'));
+  const real=regDone&&inIds.size===cut;
+  if(!real){
+    inIds=new Set([...T].sort((x,y)=>y.wins-x.wins||y.pf-x.pf).slice(0,cut).map(t=>t.id));
+    b.warn.push('The playoff field isn\'t set yet. This is a projection from current records and points.');
+  }
+  const last=Math.max(0,...path.map(m=>m.r)), out={}; let champ=null;
+  if(real)for(const m of path){if(m.l)out[m.l]=m.r;if(m.r===last&&m.w)champ=m.w}
+  const low=(x,y)=>(x.max??0)-(y.max??0)||x.pf-y.pf;
+  const missed=T.filter(t=>!inIds.has(t.id)).sort(low);
+  const gone=T.filter(t=>out[t.id]).sort((x,y)=>out[x.id]-out[y.id]||low(x,y));
+  const alive=T.filter(t=>inIds.has(t.id)&&!out[t.id]&&t.id!==champ).sort(low);
+  const winner=T.filter(t=>t.id===champ);
+  const m=t=>'MaxPF '+fmt(t.max);
+  b.order=[
+    ...missed.map(t=>({id:t.id,why:`Missed playoffs, ${m(t)}`})),
+    ...gone.map(t=>({id:t.id,why:`${out[t.id]===last?'Lost the final':'Out in playoff round '+out[t.id]}, ${m(t)}`})),
+    ...alive.map(t=>({id:t.id,open:true,why:real?`Still playing, pick ${n-alive.length+1} to ${n}, ${m(t)}`:`Projected playoff team, ${m(t)}`})),
+    ...winner.map(t=>({id:t.id,why:`Champion, ${m(t)}`}))];
+  b.notes.push(`Picks 1 to ${n-cut} go to the teams that missed the playoffs, lowest MaxPF first. Playoff teams follow by round eliminated, with ties going to the lower MaxPF. The champion picks last.`);
+  if(real&&alive.length)b.warn.push(`${alive.length} teams are still playing, so their picks aren't final.`);
+  if(regDone)try{ // do Sleeper's season totals cover only the regular season?
+    const sum={}; const wks=await Promise.all(Array.from({length:start-1},(_,i)=>api(`/league/${L}/matchups/${i+1}`)));
+    wks.flat().forEach(x=>{if(x)sum[x.roster_id]=(sum[x.roster_id]||0)+(+(x.custom_points??x.points)||0)});
+    const bad=T.filter(t=>Math.abs((sum[t.id]||0)-t.pf)>1).length;
+    if(bad)b.warn.push(`Sleeper's season totals don't match weeks 1 to ${start-1} for ${bad} team${bad>1?'s':''}, so MaxPF may include other weeks. Compare it with your league's standings.`);
+    else b.notes.push(`Checked: Sleeper's points totals match weeks 1 to ${start-1}, so MaxPF should cover the regular season only too.`);
+  }catch{b.warn.push("Couldn't check that MaxPF covers only the regular season.")}
+  const rookie=[b.draft,...b.past].find(d=>d&&+d.settings?.rounds&&+d.settings.rounds<=10);
+  b.rounds=+rookie?.settings.rounds||+b.cur.settings?.draft_rounds||4;
+  setType(b,rookie,'linear');
+}
+function setType(b,d,fallback){
+  b.type=['snake','linear'].includes(d?.type)?d.type:fallback;
+  b.rev=b.type==='snake'?+d?.settings?.reversal_round||0:0;
+  b.notes.push(`${b.rounds} rounds, ${b.type==='snake'?'snake order':'same order every round'}.`);
+}
+
+/* ---------- picks ---------- */
+const forward=(b,r)=>b.type!=='snake'||(b.rev&&r>=b.rev?r%2===0:r%2===1);
+function picks(b){
+  const all=[], n=b.order.length;
+  for(let r=1;r<=b.rounds;r++)for(let k=1;k<=n;k++){
+    const o=b.order[forward(b,r)?k-1:n-k], t=b.trades.find(t=>+t.round===r&&+t.roster_id===+o.id);
+    all.push({r,k,from:o.id,owner:t?t.owner_id:o.id,open:o.open});
+  }
+  return all;
+}
+const roster=(b,id)=>b.rosters.find(r=>+r.roster_id===+id);
+function name(b,id){const u=b.users.find(u=>u.user_id===roster(b,id)?.owner_id);return u?(u.metadata?.team_name||u.display_name||'Team '+id):'Team '+id}
+const mine=(b,id)=>{const r=roster(b,id);return !!r&&(r.owner_id===me.user_id||(r.co_owners||[]).includes(me.user_id))};
+const no=(r,k)=>r+'.'+String(k).padStart(2,'0');
+
+function draw(b){
+  const all=picks(b), k=b.cfg.key, f=b.filter, show=all.filter(p=>!f||String(p.owner)===f);
+  const teams=[...b.order].sort((x,y)=>mine(b,y.id)-mine(b,x.id)||name(b,x.id).localeCompare(name(b,y.id)));
+  const count=id=>all.filter(p=>+p.owner===+id).length;
+  let h=`<div class="top"><h2>${esc(b.cur.name)}</h2><select data-filter="${k}" aria-label="Show picks for"><option value="">All teams</option>${teams.map(t=>`<option value="${t.id}"${String(t.id)===f?' selected':''}>${esc(name(b,t.id))} (${count(t.id)})</option>`).join('')}</select></div>`;
+  h+=b.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')+b.notes.map(w=>`<p class="dim">${esc(w)}</p>`).join('');
+  h+=`<h3>First-round order before trades</h3><ol>${b.order.map((o,i)=>`<li class="${mine(b,o.id)?'me':''}"><span class="no">${i+1}</span><span><b>${esc(name(b,o.id))}</b>${o.why?`<small>${esc(o.why)}</small>`:''}</span>${b.editing?`<span><button data-move="${k},${i},-1" aria-label="Move ${esc(name(b,o.id))} up"${i?'':' disabled'}>↑</button> <button data-move="${k},${i},1" aria-label="Move ${esc(name(b,o.id))} down"${i<b.order.length-1?'':' disabled'}>↓</button></span>`:''}</li>`).join('')}</ol>`;
+  if(b.editable)h+=`<p><button data-edit="${k}">${b.editing?'Done':'Edit order'}</button> ${b.edited?`<button data-reset="${k}">Use Sleeper's order</button>`:''}</p>`;
+  for(let r=1;r<=b.rounds;r++){
+    const row=show.filter(p=>p.r===r); if(!row.length)continue;
+    h+=`<h3>Round ${r}</h3><div class="picks">${row.map(p=>{const tr=+p.owner!==+p.from;return `<div class="p${tr?' traded':''}${mine(b,p.owner)?' me':''}"><span class="no">${no(p.r,p.k)}</span><b>${esc(name(b,p.owner))}</b>${tr?`<small>from ${esc(name(b,p.from))}</small>`:''}${p.open?'<small>Not final</small>':''}</div>`}).join('')}</div>`;
+  }
+  if(!show.length)h+='<p class="dim">This team has no picks.</p>';
+  $('s-'+k).innerHTML=h;
+}
 
 /* ---------- controls ---------- */
-const byId=i=>drafts.find(d=>d.draft_id===i);
-$('f').onsubmit=e=>{e.preventDefault();const u=$('user').value.trim().replace(/^@/,'');if(!u)return msg('Enter a Sleeper username first.',true);sample=false;load(u,$('season').value)};
-$('demo').onclick=()=>{sample=true;load('sample',$('season').value)};
-$('season').onchange=()=>{if(me?.user_id)load(sample?'sample':me.username||me.user_id,$('season').value)};
-$('filter').onchange=draw;
-$('mine').onclick=e=>{mineOnly=!mineOnly;e.currentTarget.setAttribute('aria-pressed',mineOnly);draw()};
-$('follow').onclick=e=>{follow=!follow;e.currentTarget.setAttribute('aria-pressed',follow);const d=follow&&shown().find(d=>kind(d)==='live');if(d){if(d._ready)toClock(d);else $('b-'+d.draft_id).scrollIntoView()}};
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-go],[data-clock],[data-retry]');if(!b)return;
-  if(b.dataset.go)$('b-'+b.dataset.go)?.scrollIntoView();
-  if(b.dataset.clock)toClock(byId(b.dataset.clock));
-  if(b.dataset.retry)open(byId(b.dataset.retry));
+$('f').onsubmit=e=>{e.preventDefault();const u=$('user').value.trim().replace(/^@/,'');u?load(u):msg('Enter a Sleeper username first.','warn')};
+$('out').addEventListener('change',e=>{
+  const s=e.target.dataset;
+  if(s.filter){const b=boards[s.filter];b.filter=e.target.value;draw(b)}
+  if(s.choose&&e.target.value){store.set('do-league-'+s.choose,e.target.value);loadLeague(LEAGUES.find(c=>c.key===s.choose))}
 });
-
-/* ---------- sample data (invented players), same shapes as Sleeper ---------- */
-let sampleTick=0;
-function sampleApi(p){
-  const season=$('season').value, names=['You','Gridiron Goats','Punt Intended','Blitz Please','Sack Lunch','Fourth and Wrong','End Zone Elite','Hail Marys','Turf Toe','Waiver Wired'];
-  const dr=(id,lg,status,type,rounds,pt,days)=>({draft_id:id,league_id:lg,status,type,season,start_time:Date.now()+days*864e5,settings:{teams:10,rounds,player_type:pt},metadata:{},draft_order:{u1:4},slot_to_roster_id:Object.fromEntries(names.map((_,i)=>[i+1,(i+7)%10+1]))});
-  const D=[dr('s1','L1','drafting','linear',5,1,0),dr('s2','L1','complete','snake',14,0,-200),dr('s3','L2','pre_draft','snake',8,0,30),dr('s4','L3','complete','auction',8,0,-110)];
-  const q=p.split('/').slice(1);
-  if(q[0]==='user')return!q[2]?{user_id:'u1',username:'sample',display_name:'Sample manager'}:q[2]==='drafts'?[]:[['L1','Sample dynasty',2],['L2','Sample keeper',1],['L3','Sample auction',0],['L4','Sample league, no draft',0]].map(([league_id,name,type])=>({league_id,name,total_rosters:10,settings:{type}}));
-  if(q[0]==='league')return q[2]==='drafts'?D.filter(d=>d.league_id===q[1]):q[2]==='rosters'?names.map((_,i)=>({roster_id:i+1,owner_id:'u'+(i+1)})):names.map((n,i)=>({user_id:'u'+(i+1),display_name:n,metadata:{}}));
-  const d=D.find(d=>d.draft_id===q[1]); if(!q[2])return d;
-  const tr=[{season,round:1,roster_id:3,owner_id:1},{season,round:2,roster_id:1,owner_id:5}];
-  if(q[2]==='traded_picks')return d.type==='auction'?[]:tr;
-  const L=['Marlow','Tidewell','Osgrove','Kettering','Vantross','Bexley','Holloman','Quarles','Rusk','Fenwick','Delacroix','Stamper'],F='ABCDEJKMRT',P=['RB','WR','QB','WR','TE','RB','WR','RB','QB','K','DEF'],T=['SF','KC','BUF','DET','PHI','DAL','GB'];
-  const count=d.status==='complete'?10*d.settings.rounds:d.status==='drafting'?Math.min(49,17+sampleTick++):0;
-  return Array.from({length:count},(_,i)=>{const r=Math.floor(i/10)+1,k=i%10+1,s=forward(d,r)?k:11-k,t=d.type!=='auction'&&tr.find(t=>t.round===r&&t.roster_id===d.slot_to_roster_id[s]);
-    return{player_id:String(i),pick_no:i+1,round:r,draft_slot:s,roster_id:t?t.owner_id:d.slot_to_roster_id[s],picked_by:'',is_keeper:d.draft_id==='s2'&&i%23===5||null,metadata:{first_name:F[i%10],last_name:L[(i*5+r)%12],position:P[(i*3+r)%11],team:T[i%7],amount:d.type==='auction'?String(Math.max(1,60-i)):undefined}}});
-}
-
-/* ---------- start ---------- */
-(async()=>{
-  const y=new Date().getFullYear();
-  $('season').innerHTML=Array.from({length:y+1-2017+1},(_,i)=>y+1-i).map(v=>`<option${v===y?' selected':''}>${v}</option>`).join('');
-  const u=store.get('sdb-user'); if(u)$('user').value=u;
-  try{const s=await api('/state/nfl');if(!me&&run===0&&s?.league_season)$('season').value=s.league_season}catch{}
-  if(u&&run===0)load(u,$('season').value);
-})();
+$('out').addEventListener('click',e=>{
+  const s=e.target.closest('button')?.dataset; if(!s)return;
+  if(s.retry)loadLeague(LEAGUES.find(c=>c.key===s.retry));
+  if(s.edit){const b=boards[s.edit];b.editing=!b.editing;draw(b)}
+  if(s.reset){store.set('do-order-'+boards[s.reset].cur.league_id,null);loadLeague(LEAGUES.find(c=>c.key===s.reset))}
+  if(s.move){
+    const [k,i,d]=s.move.split(','), b=boards[k], a=b.order, j=+i+ +d;
+    [a[i],a[j]]=[a[j],a[i]]; b.edited=true; b.warn=["Using the order you edited on this device, not Sleeper's."];
+    store.set('do-order-'+b.cur.league_id,a.map(o=>o.id)); draw(b);
+  }
+});
+const saved=store.get('do-user'); if(saved){$('user').value=saved;load(saved)}
 }
 </script>
 </body>
