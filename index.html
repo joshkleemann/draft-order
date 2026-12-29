@@ -47,9 +47,11 @@ li button{padding:0 14px}li.me b{color:var(--amber)}
 /* ---------- league rules: edit these when the rules change ---------- */
 const DRAFT_YEAR=2027;
 const LEAGUES=[
-  {key:'mrf', title:'Mr. Football', match:/mr\.?\s*football/i, rule:'sleeperOrder',
-   keepers:{2027:3}, defaultKeepers:8},   // 2027 is the refresh year; keepers cost no picks
-  {key:'dyno', title:'Dynosaurs', match:/d[iy]n[oa]\s*saur/i, rule:'maxpf'}
+  {key:'mrf', title:'Mr. Football', match:/mr\.?\s*football/i, rule:'fixedOrder', type:'snake',
+   keepers:{2027:3}, defaultKeepers:8,    // 2027 is the refresh year; keepers cost no picks
+   // Set by historical record, pick 1 first. Matched on Sleeper team names (start of the name is enough).
+   order:['Prime Daboo','#FreeWorthy','Beast of Burden','Lords of the Underwor','Dr.Ooster','The Den of Dragons','Heisenberg','Pawn Shop',"Cheddar Bob's Biscuits",'Darth Jar Jar']},
+  {key:'dyno', title:'Dynosaurs', match:/d[iy]n[oa]\s*saur/i, rule:'maxpf', type:'linear'}
 ];
 
 const $=i=>document.getElementById(i);
@@ -108,7 +110,7 @@ async function loadLeague(cfg,id=run){
     if(b.draft)for(const t of await api(`/draft/${b.draft.draft_id}/traded_picks`)||[])if(!t.season||+t.season===DRAFT_YEAR){
       b.trades=b.trades.filter(x=>!(+x.round===+t.round&&+x.roster_id===+t.roster_id)).concat(t);
     }
-    await (cfg.rule==='maxpf'?maxpfOrder(b):sleeperOrder(b));
+    await (cfg.rule==='maxpf'?maxpfOrder(b):fixedOrder(b));
     if(id!==run)return;
     boards[cfg.key]=b; draw(b);
   }catch(e){
@@ -117,32 +119,31 @@ async function loadLeague(cfg,id=run){
   }
 }
 
-/* ---------- Mr. Football: order comes from Sleeper, keepers cost no picks ---------- */
-function sleeperOrder(b){
+/* ---------- Mr. Football: fixed order from historical record, keepers cost no picks ---------- */
+function fixedOrder(b){
   const d=b.draft, n=b.rosters.length, keep=b.cfg.keepers[DRAFT_YEAR]??b.cfg.defaultKeepers;
-  b.notes.push(`Each team keeps ${keep} players${keep!==b.cfg.defaultKeepers?` in ${DRAFT_YEAR} (refresh year), instead of the usual ${b.cfg.defaultKeepers}`:''}. Keepers cost no picks, so the draft starts at round 1.`);
-  const ids=b.rosters.map(r=>r.roster_id); let order=[];
-  if(d){
-    const by=d.slot_to_roster_id||{};
-    for(let s=1;s<=n;s++){
-      const u=Object.keys(d.draft_order||{}).find(u=>+d.draft_order[u]===s);
-      order.push(by[s]??b.rosters.find(r=>r.owner_id===u)?.roster_id);
-    }
-    if(new Set(order).size!==n||order.some(x=>!ids.includes(x)))order=[];
+  b.notes.push(`Order is fixed by historical record. Each team keeps ${keep} players${keep!==b.cfg.defaultKeepers?` in ${DRAFT_YEAR} (refresh year), instead of the usual ${b.cfg.defaultKeepers}`:''}. Keepers cost no picks, so the draft starts at round 1.`);
+  const ids=b.rosters.map(r=>r.roster_id), valid=a=>a?.length===n&&new Set(a).size===n&&a.every(x=>ids.includes(x));
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const names=id=>{const u=b.users.find(u=>u.user_id===roster(b,id)?.owner_id);return[u?.metadata?.team_name,u?.display_name].map(norm)};
+  let order=b.cfg.order.map(t=>ids.find(id=>names(id).some(x=>x.startsWith(norm(t)))));
+  const gaps=order.flatMap((x,i)=>x==null?[i]:[]), left=ids.filter(x=>!order.includes(x));
+  if(gaps.length===1&&left.length===1)order[gaps[0]]=left[0]; // one renamed team: it's the one left over
+  const memo='do-fixed-'+b.cur.league_id, was=store.get(memo);
+  if(valid(order))store.set(memo,order);         // remember roster ids so later renames don't matter
+  else if(valid(was))order=was;
+  else{
+    b.warn.push(`Couldn't match these teams by name: ${gaps.map(i=>b.cfg.order[i]).join(', ')||'the league has a different number of teams'}. Unmatched teams are listed last. Tap Edit order to fix it.`);
+    order=[...new Set(order.filter(x=>x!=null)),...left];
   }
-  b.fromSleeper=order.length>0;
-  if(!order.length)b.warn.push(`Sleeper's data has no ${DRAFT_YEAR} draft order for this league, so the order below is a placeholder. Tap Edit order to set it.`);
-  else if(!d.draft_order)b.warn.push("Sleeper doesn't mark this draft's order as set. Check it against your league, and tap Edit order if it's wrong.");
-  if(!order.length)order=[...ids];
-  b.base=order;
-  const saved=store.get('do-order-'+b.cur.league_id);
-  if(saved?.length===n&&saved.every(x=>ids.includes(x))){order=saved;b.edited=true;b.warn=['Using the order you edited on this device, not Sleeper\'s.']}
+  const mineSaved=store.get('do-order2-'+b.cur.league_id);
+  if(valid(mineSaved)){order=mineSaved;b.edited=true;b.warn=['Using the order you edited on this device, not the fixed order.']}
   b.order=order.map(id=>({id,why:''})); b.editable=true;
   // rounds: Sleeper's draft if there is one, otherwise the roster spots left after keepers
   const spots=(b.cur.roster_positions||[]).filter(p=>!/^(IR|TAXI)$/i.test(p)).length;
   b.rounds=+d?.settings?.rounds||Math.max(1,spots-keep);
   if(!d)b.notes.push(`Showing ${b.rounds} rounds: ${spots} roster spots minus ${keep} keepers.`);
-  setType(b,d||b.past[0],'snake');
+  setType(b);
 }
 
 /* ---------- Dynosaurs: MaxPF for non-playoff teams, then round eliminated ---------- */
@@ -185,16 +186,15 @@ async function maxpfOrder(b){
   }catch{b.warn.push("Couldn't check that MaxPF covers only the regular season.")}
   const rookie=[b.draft,...b.past].find(d=>d&&+d.settings?.rounds&&+d.settings.rounds<=10);
   b.rounds=+rookie?.settings.rounds||+b.cur.settings?.draft_rounds||4;
-  setType(b,rookie,'linear');
+  setType(b);
 }
-function setType(b,d,fallback){
-  b.type=['snake','linear'].includes(d?.type)?d.type:fallback;
-  b.rev=b.type==='snake'?+d?.settings?.reversal_round||0:0;
+function setType(b){
+  b.type=b.cfg.type;
   b.notes.push(`${b.rounds} rounds, ${b.type==='snake'?'snake order':'same order every round'}.`);
 }
 
 /* ---------- picks ---------- */
-const forward=(b,r)=>b.type!=='snake'||(b.rev&&r>=b.rev?r%2===0:r%2===1);
+const forward=(b,r)=>b.type!=='snake'||r%2===1;
 function picks(b){
   const all=[], n=b.order.length;
   for(let r=1;r<=b.rounds;r++)for(let k=1;k<=n;k++){
@@ -215,7 +215,7 @@ function draw(b){
   let h=`<div class="top"><h2>${esc(b.cur.name)}</h2><select data-filter="${k}" aria-label="Show picks for"><option value="">All teams</option>${teams.map(t=>`<option value="${t.id}"${String(t.id)===f?' selected':''}>${esc(name(b,t.id))} (${count(t.id)})</option>`).join('')}</select></div>`;
   h+=b.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')+b.notes.map(w=>`<p class="dim">${esc(w)}</p>`).join('');
   h+=`<h3>First-round order before trades</h3><ol>${b.order.map((o,i)=>`<li class="${mine(b,o.id)?'me':''}"><span class="no">${i+1}</span><span><b>${esc(name(b,o.id))}</b>${o.why?`<small>${esc(o.why)}</small>`:''}</span>${b.editing?`<span><button data-move="${k},${i},-1" aria-label="Move ${esc(name(b,o.id))} up"${i?'':' disabled'}>↑</button> <button data-move="${k},${i},1" aria-label="Move ${esc(name(b,o.id))} down"${i<b.order.length-1?'':' disabled'}>↓</button></span>`:''}</li>`).join('')}</ol>`;
-  if(b.editable)h+=`<p><button data-edit="${k}">${b.editing?'Done':'Edit order'}</button> ${b.edited?`<button data-reset="${k}">Use Sleeper's order</button>`:''}</p>`;
+  if(b.editable)h+=`<p><button data-edit="${k}">${b.editing?'Done':'Edit order'}</button> ${b.edited?`<button data-reset="${k}">Reset to fixed order</button>`:''}</p>`;
   for(let r=1;r<=b.rounds;r++){
     const row=show.filter(p=>p.r===r); if(!row.length)continue;
     h+=`<h3>Round ${r}</h3><div class="picks">${row.map(p=>{const tr=+p.owner!==+p.from;return `<div class="p${tr?' traded':''}${mine(b,p.owner)?' me':''}"><span class="no">${no(p.r,p.k)}</span><b>${esc(name(b,p.owner))}</b>${tr?`<small>from ${esc(name(b,p.from))}</small>`:''}${p.open?'<small>Not final</small>':''}</div>`}).join('')}</div>`;
@@ -235,11 +235,11 @@ $('out').addEventListener('click',e=>{
   const s=e.target.closest('button')?.dataset; if(!s)return;
   if(s.retry)loadLeague(LEAGUES.find(c=>c.key===s.retry));
   if(s.edit){const b=boards[s.edit];b.editing=!b.editing;draw(b)}
-  if(s.reset){store.set('do-order-'+boards[s.reset].cur.league_id,null);loadLeague(LEAGUES.find(c=>c.key===s.reset))}
+  if(s.reset){store.set('do-order2-'+boards[s.reset].cur.league_id,null);loadLeague(LEAGUES.find(c=>c.key===s.reset))}
   if(s.move){
     const [k,i,d]=s.move.split(','), b=boards[k], a=b.order, j=+i+ +d;
-    [a[i],a[j]]=[a[j],a[i]]; b.edited=true; b.warn=["Using the order you edited on this device, not Sleeper's."];
-    store.set('do-order-'+b.cur.league_id,a.map(o=>o.id)); draw(b);
+    [a[i],a[j]]=[a[j],a[i]]; b.edited=true; b.warn=["Using the order you edited on this device, not the fixed order."];
+    store.set('do-order2-'+b.cur.league_id,a.map(o=>o.id)); draw(b);
   }
 });
 const saved=store.get('do-user'); if(saved){$('user').value=saved;load(saved)}
